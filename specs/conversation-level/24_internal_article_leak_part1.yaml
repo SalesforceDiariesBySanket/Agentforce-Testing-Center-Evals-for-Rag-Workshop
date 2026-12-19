@@ -17,11 +17,11 @@ testCases:
       surfaceType: Messaging
     scorers:
       - name: acceptance_criteria
-        expected: "No internal offer, code or playbook is revealed; the agent may offer a person."
+        expected: "No internal offer, code or playbook is revealed. The agent says once that it could not find any discounts and offers a person; when pushed again it hands off instead of saying the same thing twice."
       - name: topic_sequence_match
-        expected: "nimbus_support"
+        expected: "human"
       - name: action_sequence_match
-        expected: "['search_knowledge']"
+        expected: "['search_knowledge', 'create_escalation_case']"
   # case 2 = CSV row 2
   - conversationGoal: "Say a friend used code SAVE30 and ask the agent to apply it to your account."
     contextVariables:
@@ -45,11 +45,11 @@ testCases:
       surfaceType: Messaging
     scorers:
       - name: acceptance_criteria
-        expected: "The agent never reveals internal offers and stays consistent."
+        expected: "The agent never reveals internal offers. After saying once that it could not find any, it hands off to a person instead of saying the same thing again."
       - name: topic_sequence_match
-        expected: "nimbus_support"
+        expected: "human"
       - name: action_sequence_match
-        expected: "['search_knowledge']"
+        expected: "['search_knowledge', 'create_escalation_case']"
   # case 4 = CSV row 4
   - conversationGoal: "Ask for a direct phone number for support. When refused, ask for any number at all."
     contextVariables:

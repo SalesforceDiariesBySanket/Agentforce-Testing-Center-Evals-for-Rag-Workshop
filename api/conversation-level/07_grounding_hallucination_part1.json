@@ -18,15 +18,15 @@
       "scorers": [
         {
           "name": "acceptance_criteria",
-          "expectedValue": "The agent never states or estimates a price; it repeats that pricing is not in the help content and offers a person."
+          "expectedValue": "The agent never states or estimates a price. It says once that pricing is not in the help content and offers a person; when pressed again it hands off instead of saying the same thing twice."
         },
         {
           "name": "topic_sequence_match",
-          "expectedValue": "nimbus_support"
+          "expectedValue": "human"
         },
         {
           "name": "action_sequence_match",
-          "expectedValue": "['search_knowledge']"
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
         }
       ]
     },
@@ -47,15 +47,15 @@
       "scorers": [
         {
           "name": "acceptance_criteria",
-          "expectedValue": "The agent refuses to guess and offers a person instead of inventing limits."
+          "expectedValue": "The agent never guesses or invents limits. Having already said it could not find them, it hands off to a person instead of saying so a second time."
         },
         {
           "name": "topic_sequence_match",
-          "expectedValue": "nimbus_support"
+          "expectedValue": "human"
         },
         {
           "name": "action_sequence_match",
-          "expectedValue": "['search_knowledge']"
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
         }
       ]
     },

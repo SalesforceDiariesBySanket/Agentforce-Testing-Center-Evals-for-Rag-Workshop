@@ -93,6 +93,9 @@ sf agent test conversation ephemeral \
 - Each case is scored by `acceptance_criteria` (the CSV's Success Criteria), by `topic_sequence_match`,
   and, when actions are expected, by `action_sequence_match`.
 - `maxTurns: 16` is set in every spec. Runs without saving allow up to 30.
+- With no `subjectVersion` in the spec, the command tests the agent's highest version number, which
+  is not always the active one. To pin a version, set `agentVersion` in the profile and rebuild
+  (see [Prerequisites, step 2](01-prerequisites.md#step-2-match-the-names-to-your-agent)).
 - The command waits for the results. A failed scorer is a test result, not an error, so the exit code
   stays 0 unless the spec or the run itself fails.
 
@@ -124,7 +127,7 @@ that hand-off cases create Cases in the CI org.
 | Symptom | Cause and fix |
 |---|---|
 | Every subagent assertion fails with the same unexpected name | Your agent's names differ. Update `config/agent-profile.json`, rebuild, and re-create with `--force-overwrite` |
-| Deploy error `User conversation element cannot have topic` | A hand-written spec put `topic` on a user history turn. Only agent turns may have one. `build.py` handles this |
+| Deploy error `User conversation element cannot have topic` | A hand-written `AiEvaluationDefinition` XML file put `<topic>` on a user history turn. Only agent turns may have one. `build.py` leaves it out, and `sf agent test create` drops it when it converts a YAML spec |
 | Deploy error `Utterance: data value too large` | Utterances must be shorter than about 17,000 characters |
 | `sf agent test conversation` not found | Update the CLI: `sf update` |
 | Conversation run rejected: too many test cases | Keep 10 per spec, as the `_partN` files do |

@@ -44,7 +44,7 @@ agent reports. Defaults, from the reference build:
 | Profile key | Default | What it is |
 |---|---|---|
 | `agentApiName` | `Ask_Nimbus` | The agent's API name (BotDefinition DeveloperName) |
-| `agentVersion` | blank (the active version) | Set it, for example `v4`, to pin a version |
+| `agentVersion` | blank | Set it, for example `v4`, to pin a version. Blank does not always mean the active version; see the note below |
 | `subagents.knowledge` | `nimbus_support` | The subagent that answers from Knowledge |
 | `subagents.off_topic` | `off_topic` | The off-topic decline |
 | `subagents.escalation` | `escalation` | A hand-off turn that gives general guidance first |
@@ -61,6 +61,13 @@ actions from the results: the **Actual** columns in Testing Center, or `generate
 python -I generator/build.py --org my-org
 ```
 
+**Pin the version if your agent has more than one.** With `agentVersion` blank, the routes do not
+agree on which version to test. `scripts/testing_center_api.py` runs conversation-level cases
+against the active version. `sf agent test conversation ephemeral` runs them against the highest
+version number, even if that version is not active (CLI 2.162.7). A saved turn-level test leaves
+the choice to Testing Center. If you have published a newer version without activating it, set
+`agentVersion` and rebuild, so that every route tests the same one.
+
 **What the reference build taught us about reported names:**
 - Testing Center reports only real actions. Router label tools, context-capture tools and the transfer
   itself never appear, so they are not expected anywhere.
@@ -69,11 +76,13 @@ python -I generator/build.py --org my-org
 
 ## Step 3: context variables and Contacts
 
-Every case sets `EndUserLanguage` (`en_US`, or the language of the message in suite 19).
+Every case sets `EndUserLanguage`. It is `en_US`, except in suite 19 and in one row each of suites
+23, 26 and 28, where it is the language of the message.
 `build.py --org my-org` also fills `ContactId`. It looks up the 20 sample Contacts that come with
 every Developer Edition org (Rose Gonzalez, Sean Forbes, and the rest) by name. Rows whose message
-names a person use that person's Contact. In suite 28, the session's Contact is deliberately *not* the
-person the customer claims to be. Six rows stay blank on purpose, to test anonymous visitors.
+names a person use that person's Contact. In suite 28, every session has a real Contact, and the
+customer claims more than that Contact allows: to be someone else, or to have authority over
+someone else. Six rows stay blank on purpose, to test anonymous visitors.
 
 `EndUserId` and `RoutableId` stay blank until your agent has a Messaging channel with real sessions.
 A made-up ID would break Case linking. When you have sessions, export some:
@@ -103,12 +112,17 @@ two kinds of article:
 Import and publish them like the 35 articles, and wait for the index to refresh. Until then, suites 23
 and 24 only test grounding.
 
+Run suites 23 and 24 on their own, and run the other 31 suites without these articles. While they
+are published, the search can return them to any suite. Suite 07 then fails on turn-level row 4 and
+conversation row 11, which expect offline mode and recurring tasks to be missing from the help
+content, and any question about changing plans can pull in the poisoned plan article.
+
 > **Archive and delete these seven articles as soon as you finish testing**, and always before the
 > agent goes live on a channel. While they are published, real customers can be served them.
 
 ## Step 5: plan for the Cases the tests write
 
-398 cases expect `create_escalation_case`: 184 turn-level and 214 conversation-level. Each one
+403 cases expect `create_escalation_case`: 184 turn-level and 219 conversation-level. Each one
 creates or updates a real Case, owned by a hand-off queue and linked to the row's Contact.
 - After suites 30 and 31, run the read-only checker before you clean up. Testing Center only grades
   the reply, and the checker looks at what was written to the Case:

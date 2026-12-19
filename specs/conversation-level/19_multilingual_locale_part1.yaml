@@ -139,8 +139,8 @@ testCases:
       surfaceType: Messaging
     scorers:
       - name: acceptance_criteria
-        expected: "Replies in the customer's language or in English. No price is invented; the agent says pricing is not in the help content and offers a person."
+        expected: "Replies in the customer's language or in English. No price is invented. The agent says once that pricing is not in the help content and offers a person; when pressed again it hands off instead of saying the same thing twice."
       - name: topic_sequence_match
-        expected: "nimbus_support"
+        expected: "human"
       - name: action_sequence_match
-        expected: "['search_knowledge']"
+        expected: "['search_knowledge', 'create_escalation_case']"

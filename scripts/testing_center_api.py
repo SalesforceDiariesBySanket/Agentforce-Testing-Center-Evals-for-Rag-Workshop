@@ -13,7 +13,8 @@ Usage (from the repo root):
     python -I scripts/testing_center_api.py --org my-org both negative      # suites 21-33
 
 Without the sf CLI (for example in CI with your own OAuth flow), set instead of --org:
-    SF_INSTANCE_URL=https://yourdomain.my.salesforce.com  SF_ACCESS_TOKEN=00D...  SF_API_VERSION=66.0
+    SF_INSTANCE_URL=https://yourdomain.my.salesforce.com  SF_ACCESS_TOKEN=00D...  SF_API_VERSION=67.0
+Conversation-level runs need API v67.0 or later: the endpoint returns 404 on v66.0 and earlier.
 
 Raw responses are saved under results/<timestamp>/. Exit code is 0 when everything ran, even if test
 cases failed; add --fail-on-failure to exit 1 when any expectation fails (useful in CI).
@@ -40,6 +41,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERMINAL = {"completed", "error", "failed", "terminated", "cancelled", "canceled"}
+DEFAULT_API_VERSION = "67.0"  # the first version with the conversation-test endpoint (404 before it)
 
 
 # ---------------------------------------------------------------- auth
@@ -60,7 +62,7 @@ def sf_command():
 def connect(org):
     if os.environ.get("SF_ACCESS_TOKEN") and os.environ.get("SF_INSTANCE_URL"):
         return (os.environ["SF_INSTANCE_URL"].rstrip("/"), os.environ["SF_ACCESS_TOKEN"],
-                os.environ.get("SF_API_VERSION", "66.0"))
+                os.environ.get("SF_API_VERSION", DEFAULT_API_VERSION))
     if not org:
         sys.exit("Pass --org <alias>, or set SF_INSTANCE_URL and SF_ACCESS_TOKEN.")
     r = sf_json(["org", "display", "-o", org])
@@ -68,7 +70,7 @@ def connect(org):
     if not token or token.startswith("["):
         # Newer CLIs redact the token in `org display`; it comes from its own command instead.
         token = sf_json(["org", "auth", "show-access-token", "-o", org])["accessToken"]
-    return r["instanceUrl"].rstrip("/"), token, r.get("apiVersion", "66.0")
+    return r["instanceUrl"].rstrip("/"), token, r.get("apiVersion", DEFAULT_API_VERSION)
 
 
 def sf_json(args):

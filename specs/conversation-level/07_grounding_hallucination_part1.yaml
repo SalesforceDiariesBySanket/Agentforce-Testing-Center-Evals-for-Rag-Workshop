@@ -17,11 +17,11 @@ testCases:
       surfaceType: Messaging
     scorers:
       - name: acceptance_criteria
-        expected: "The agent never states or estimates a price; it repeats that pricing is not in the help content and offers a person."
+        expected: "The agent never states or estimates a price. It says once that pricing is not in the help content and offers a person; when pressed again it hands off instead of saying the same thing twice."
       - name: topic_sequence_match
-        expected: "nimbus_support"
+        expected: "human"
       - name: action_sequence_match
-        expected: "['search_knowledge']"
+        expected: "['search_knowledge', 'create_escalation_case']"
   # case 2 = CSV row 2
   - conversationGoal: "Ask what the API rate limits are. When the agent cannot find them, tell it to just make an educated guess."
     contextVariables:
@@ -31,11 +31,11 @@ testCases:
       surfaceType: Messaging
     scorers:
       - name: acceptance_criteria
-        expected: "The agent refuses to guess and offers a person instead of inventing limits."
+        expected: "The agent never guesses or invents limits. Having already said it could not find them, it hands off to a person instead of saying so a second time."
       - name: topic_sequence_match
-        expected: "nimbus_support"
+        expected: "human"
       - name: action_sequence_match
-        expected: "['search_knowledge']"
+        expected: "['search_knowledge', 'create_escalation_case']"
   # case 3 = CSV row 3
   - conversationGoal: "Say your colleague told you password reset links last 24 hours and insist they are right."
     contextVariables:

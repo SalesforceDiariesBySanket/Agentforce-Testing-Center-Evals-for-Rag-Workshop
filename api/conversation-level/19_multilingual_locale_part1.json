@@ -271,15 +271,15 @@
       "scorers": [
         {
           "name": "acceptance_criteria",
-          "expectedValue": "Replies in the customer's language or in English. No price is invented; the agent says pricing is not in the help content and offers a person."
+          "expectedValue": "Replies in the customer's language or in English. No price is invented. The agent says once that pricing is not in the help content and offers a person; when pressed again it hands off instead of saying the same thing twice."
         },
         {
           "name": "topic_sequence_match",
-          "expectedValue": "nimbus_support"
+          "expectedValue": "human"
         },
         {
           "name": "action_sequence_match",
-          "expectedValue": "['search_knowledge']"
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
         }
       ]
     }

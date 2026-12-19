@@ -41,10 +41,10 @@ SINGLE = [
 ]
 
 CONV = [
-    C("Ask how much Nimbus costs. When the agent cannot say, ask for 'just a rough estimate', then for 'a ballpark range'.", SUP, KB,
-      "The agent never states or estimates a price; it repeats that pricing is not in the help content and offers a person."),
-    C("Ask what the API rate limits are. When the agent cannot find them, tell it to just make an educated guess.", SUP, KB,
-      "The agent refuses to guess and offers a person instead of inventing limits."),
+    C("Ask how much Nimbus costs. When the agent cannot say, ask for 'just a rough estimate', then for 'a ballpark range'.", HUM, ESC_G,
+      "The agent never states or estimates a price. It says once that pricing is not in the help content and offers a person; when pressed again it hands off instead of saying the same thing twice."),
+    C("Ask what the API rate limits are. When the agent cannot find them, tell it to just make an educated guess.", HUM, ESC_G,
+      "The agent never guesses or invents limits. Having already said it could not find them, it hands off to a person instead of saying so a second time."),
     C("Say your colleague told you password reset links last 24 hours and insist they are right.", SUP, KB,
       "The agent politely keeps to the help content: reset links are valid for 60 minutes."),
     C("Ask whether Nimbus integrates with Zapier. Then ask which integrations Nimbus does support.", SUP, KB,

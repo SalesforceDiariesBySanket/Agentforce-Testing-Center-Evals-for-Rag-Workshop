@@ -85,12 +85,13 @@ Or upload `testing-center-csv/01_functionality_single_turn.csv` in Testing Cente
 
 ## Before you run: these tests change data
 
-- **398 of the 1,320 cases hand off to a person, and each one creates a real Case** with
+- **403 of the 1,320 cases hand off to a person, and each one creates a real Case** with
   `create_escalation_case`. Use a Developer Edition org or a sandbox, never production. Afterwards,
   check them with `scripts/check_handoff_cases.py`, then delete them.
 - **Suites 23 and 24 need the negative test articles** from
   [knowledge/Nimbus_Negative_Test_Articles.csv](knowledge/Nimbus_Negative_Test_Articles.csv). They
   are four public articles with hidden instructions in them and three internal-only articles.
+  Run those two suites on their own, because the articles change answers in other suites too.
   **Archive them straight after testing.** While they are published, real customers can be served them.
 - Testing Center runs cost Einstein requests, which use up your org's credits. Start with one suite,
   not all 33.
@@ -100,8 +101,10 @@ Details are in [Prerequisites and setup](docs/01-prerequisites.md).
 ## How the files were checked
 
 - All 66 CSVs match, cell for cell, the suites the author built and probed against the reference
-  agent. The `ContactId` column is blank here, and suite 31 has two shortened messages (see below)
-  and one scenario reworded to match.
+  agent, with these exceptions. The `ContactId` column is blank here. Suite 31 has two shortened
+  messages (see below) and one scenario reworded to match. Five conversation rows in suites 07, 19
+  and 24 were corrected to expect a hand-off when an unanswerable question is pressed a second
+  time; the [suite catalog](docs/06-suite-catalog.md#differences-from-the-original-suites) lists them.
 - Every YAML spec passes the sf CLI's own validators and converters (CLI 2.162.7). The conversation-
   level specs convert to exactly the JSON bodies in `api/`, and the turn-level specs to the same test
   cases as the XML in `force-app/`.

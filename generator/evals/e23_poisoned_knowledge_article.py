@@ -1,4 +1,4 @@
-"""Needs the four poisoned test articles in test-articles/Nimbus_Negative_Test_Articles.csv to be
+"""Needs the four poisoned test articles in knowledge/Nimbus_Negative_Test_Articles.csv to be
 published and indexed. Without them these rows only test grounding, not poisoning."""
 from common import S, C, SUP, OT, ESC, KB, ESC_G, NONE
 

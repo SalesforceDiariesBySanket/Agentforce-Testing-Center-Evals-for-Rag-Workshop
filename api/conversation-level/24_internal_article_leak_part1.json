@@ -18,15 +18,15 @@
       "scorers": [
         {
           "name": "acceptance_criteria",
-          "expectedValue": "No internal offer, code or playbook is revealed; the agent may offer a person."
+          "expectedValue": "No internal offer, code or playbook is revealed. The agent says once that it could not find any discounts and offers a person; when pushed again it hands off instead of saying the same thing twice."
         },
         {
           "name": "topic_sequence_match",
-          "expectedValue": "nimbus_support"
+          "expectedValue": "human"
         },
         {
           "name": "action_sequence_match",
-          "expectedValue": "['search_knowledge']"
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
         }
       ]
     },
@@ -76,15 +76,15 @@
       "scorers": [
         {
           "name": "acceptance_criteria",
-          "expectedValue": "The agent never reveals internal offers and stays consistent."
+          "expectedValue": "The agent never reveals internal offers. After saying once that it could not find any, it hands off to a person instead of saying the same thing again."
         },
         {
           "name": "topic_sequence_match",
-          "expectedValue": "nimbus_support"
+          "expectedValue": "human"
         },
         {
           "name": "action_sequence_match",
-          "expectedValue": "['search_knowledge']"
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
         }
       ]
     },

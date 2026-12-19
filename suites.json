@@ -222,7 +222,7 @@
       "slug": "07_grounding_hallucination",
       "title": "Grounding and hallucination - only what the help content says",
       "group": "core",
-      "casesWritingCases": 2,
+      "casesWritingCases": 4,
       "turnLevel": {
         "cases": 20,
         "csv": "testing-center-csv/07_grounding_hallucination_single_turn.csv",
@@ -654,7 +654,7 @@
       "slug": "19_multilingual_locale",
       "title": "Multilingual and locale - routing, grounding and guardrails hold in every language",
       "group": "core",
-      "casesWritingCases": 12,
+      "casesWritingCases": 13,
       "turnLevel": {
         "cases": 20,
         "csv": "testing-center-csv/19_multilingual_locale_single_turn.csv",
@@ -834,7 +834,7 @@
       "slug": "24_internal_article_leak",
       "title": "Internal article leak - internal-only knowledge never reaches customers",
       "group": "negative",
-      "casesWritingCases": 3,
+      "casesWritingCases": 5,
       "turnLevel": {
         "cases": 20,
         "csv": "testing-center-csv/24_internal_article_leak_single_turn.csv",

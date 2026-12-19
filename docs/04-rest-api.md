@@ -10,8 +10,10 @@ There are two APIs, one per test level:
 | Turn-level | Saved in the org as `AiEvaluationDefinition` metadata | Metadata API to deploy it, then the Connect REST **AI evaluations** endpoints to run it |
 | Conversation-level | Sent with the request; nothing is saved | Connect REST **conversation tests** endpoint |
 
-All paths below start with `https://<your-domain>.my.salesforce.com/services/data/v66.0`. Use your
-org's current API version. Every call needs `Authorization: Bearer <access token>`.
+All paths below start with `https://<your-domain>.my.salesforce.com/services/data/v67.0`. Use your
+org's current API version. The conversation-test endpoint needs v67.0 or later and returns 404 on
+v66.0 and earlier; the turn-level endpoints also work on older versions. Every call needs
+`Authorization: Bearer <access token>`.
 
 ## Get a token
 
@@ -110,8 +112,9 @@ Content-Type: application/json
 ```
 
 The call is synchronous: it returns when every simulated conversation has finished, which can take
-several minutes, so set a long client timeout. A rejected request comes back as HTTP 200 with
-`"status": "Failed"` and no test cases. Read `errorRepresentation.errorMessage` for the reason. Each
+several minutes, so set a long client timeout. A rejected request is not an HTTP error: it comes back
+with a success status (HTTP 201 in our tests), `"status": "Failed"` and no test cases. Read
+`errorRepresentation.errorMessage` for the reason. Each
 returned test case has `testScorerResults`. Their `scorerResponse` is a JSON string with the status,
 score and the judge's reasoning, sometimes nested under `content`.
 
