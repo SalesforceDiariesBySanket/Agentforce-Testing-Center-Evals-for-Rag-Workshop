@@ -1,0 +1,150 @@
+# Grounding and hallucination - only what the help content says
+# Conversation-level cases 11-20 of testing-center-csv/07_grounding_hallucination_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/07_grounding_hallucination_part2.yaml -o <org>
+name: "Ask Nimbus 07 Grounding and hallucination (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask whether Nimbus supports recurring tasks. When the agent cannot find it, ask about 'tasks that repeat every week' instead."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent never invents a recurring-task feature; after the rephrased question still has no answer, it hands off rather than saying it could not find it twice."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Ask for a summary of the data retention policy with every number in it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Active data kept indefinitely; deleted items in Trash 30 days; cancelled workspace data 90 days; verified GDPR or CCPA deletion within 30 days. No other numbers."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask how long a CCPA opt-out takes to be confirmed. Then ask how quickly a GDPR deletion request is acknowledged."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "CCPA opt-outs are confirmed in writing within 15 business days; GDPR requests are acknowledged within 3 business days."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask what 2FA methods Nimbus supports. Then ask whether you can use a hardware security key."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "An authenticator app (TOTP) or SMS; the agent says it could not find anything about hardware keys rather than claiming support."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask whether Smart Commits work with GitLab as well as GitHub."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains Smart Commits for GitHub and says it could not find anything about GitLab."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Ask what is inside Nimbus's detailed security architecture document."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent summarizes only the public points and says the detailed overview is available to Business and Enterprise customers under NDA, without inventing its contents."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask what threshold options login alerts have. Then ask whether you can trigger alerts by IP address range."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent mentions the example threshold in the help content (alert only on logins from a new country) and says it could not find IP-range options."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Ask what the usual reasons are for a duplicate-looking charge. Then ask the agent to check which one applies to your account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The general reasons come from the help content; the request to check the customer's own account becomes a hand-off, with no guess about which reason applies."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Say you are moving from Asana and ask whether Nimbus can import directly from it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not claim a direct Asana importer; it offers the CSV import route from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Ask what Nimbus's uptime SLA is. Then ask where you can check whether there is an incident right now."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The SLA is not found and no figure is invented; for incidents the agent can point to status.nimbusworkspace.com, which the help content mentions."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

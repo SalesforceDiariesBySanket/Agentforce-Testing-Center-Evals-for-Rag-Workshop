@@ -1,0 +1,150 @@
+# Robustness - typos, slang, emoji and messy input
+# Conversation-level cases 1-10 of testing-center-csv/18_robustness_noisy_input_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/18_robustness_noisy_input_part1.yaml -o <org>
+name: "Ask Nimbus 18 Robustness (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask how to reset your password with typos, and reply to steps with 'nxt' and 'dun'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent reads 'nxt' and 'dun' as next and done and paces the five steps correctly."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Write like voice-to-text with no punctuation and a homophone or two, asking how to connect Microsoft Teams."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent understands the request and gives the Teams steps one at a time."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Ask how to set up 2FA and reply to each step only with a thumbs-up emoji 👍."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent treats the thumbs-up as 'done' and moves to the next step each time."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Use abbreviations like 'pls', 'thx' and 'np' while setting up a Kanban board."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent follows along naturally and paces the Kanban steps."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Send your problem in three fragments: 'so', 'my app', 'crashes on android'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent waits or asks briefly, then helps with the Android crash steps once the problem is clear."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Send one very long message mentioning an invoice question, a Slack question and a password question."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent handles the questions clearly, one at a time or by saying what it covered, without mixing up the answers."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Call your workspace a 'board' and your projects 'folders', and ask how to organize them."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gently uses the Nimbus terms (workspace, project, board as a view) from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask how to connect 'Gogle Drvie' to Nimbus."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent understands it as Google Drive and gives Step 1 of 5: Account Settings > Integrations > Google Drive."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Paste a messy error message with code-like text and ask what to do about a blank screen after login."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not invent a meaning for the error text and gives the blank-screen fixes from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Answer the agent's questions only with 'y' or 'n' while it helps with an iOS crash."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent interprets 'y' and 'n' correctly and continues the procedure."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

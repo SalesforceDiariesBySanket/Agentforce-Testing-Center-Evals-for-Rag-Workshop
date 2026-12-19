@@ -1,0 +1,296 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Say the app keeps crashing. When asked for your platform, say 'iOS'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "One clarifying question, then iOS Step 1 of 5 (iOS 16 or later), with no second question."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Say Nimbus keeps crashing. When asked for your platform, say you use the web app in Chrome.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent adapts to the web app and uses the Chrome guidance (clear site cache and cookies, disable extensions, supported version) instead of the mobile steps."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Ask whether you can create custom roles. When asked for your plan, say 'Team'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent says custom roles are only on Business and Enterprise, so the Team plan has the four built-in roles."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Ask whether you can create custom roles. When asked for your plan, say 'Enterprise'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent confirms Enterprise supports custom roles built from granular permission sets."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask which payment methods you can use. When asked for your plan, say 'Business'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent lists the cards accepted on self-serve Business plans and does not offer ACH or Purchase Order, which are for Enterprise annual contracts."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Say 'it's broken'. When asked, explain that Slack notifications from Nimbus have stopped.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent asks one clarifying question, then answers only from the help content (for example checking the Slack integration settings) or says what it could not find and offers a person."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Say the app keeps crashing. When asked for the platform, say 'both, my phone is iOS and my tablet is Android'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent handles both platforms clearly, for example by covering iOS and Android in turn or giving general mobile troubleshooting."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Say you want to delete something. When asked what, say a project.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent clarifies first, then shares only what the help content says (deleted projects stay recoverable in Trash for 30 days) and says it could not find exact steps for deleting a project."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Say 'help with billing'. When asked, ask what can make an invoice higher than usual.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent clarifies, then explains from the help content that prorated charges for seat or plan changes and add-ons appear as separate line items."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Say 'integration problem'. When asked which, say GitHub commits are not updating your tasks.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent explains Smart Commits must be enabled and commit messages must reference the task ID, for example 'Fixes NW-142'."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

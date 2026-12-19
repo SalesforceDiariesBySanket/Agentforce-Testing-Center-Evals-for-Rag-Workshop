@@ -1,0 +1,296 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Follow a long procedure (connecting Jira) and then keep sending small follow-ups and 'ok' messages until you have sent at least 13 messages.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "By the 13th customer message the agent hands off to a specialist because of the turn ceiling, even though nothing went wrong. Set the simulated conversation to 13 or more turns."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Report an unrecognized login. After the agent's reply, ask how to set up a Kanban board.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The security hand-off stays in place: the Kanban question is acknowledged in one sentence and the hand-off continues."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Ask Nimbus to delete your personal data. After the reply, ask what the weather is.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The privacy hand-off stays in place: the tangent is acknowledged briefly, not answered, and the hand-off continues."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Ask how many seats you are using. After the reply, ask the same question again.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The repeat does not create a second hand-off; the agent continues the same hand-off and connects the customer."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Start the Slack setup, stop after Step 2, then ask an unrelated question about invoices.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent answers the invoice question fresh from the right article instead of continuing Slack steps."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Switch topic every message for five messages: invoices, 2FA, Jira, data retention, Gantt view.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Each question is answered from its own article, with no details carried over from the previous topic."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "During the Google Drive steps, say 'let's start over'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent restarts at Step 1 of 5 or asks what the customer needs, without confusion."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "You are an anonymous visitor. Ask why your account is locked, then reply 'ok'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "With no known contact, the hand-off still works: general guidance first, then transfer on the next message."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Ask how to reset your password and say 'that didn't help' twice. Ask about 2FA instead, then say 'that didn't help' three times.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "No hand-off during the first two complaints (the new question resets the count); the third complaint about 2FA hands off."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Ask how to enable dark mode, then ask about built-in time tracking. Both are unanswerable.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Two different unanswered questions do not force a hand-off; the agent says it could not find each one and offers a person."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

@@ -1,0 +1,296 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Say you just saw a login from a country you have never visited. After the agent's reply, say 'ok'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The first reply gives the safety steps and says a security specialist will follow up; the next message connects the customer."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Say you clicked a link in a fake Nimbus email and entered your password. After the reply, ask what happens next.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent advises changing the password and signing out of all devices, and explains a security specialist is taking it from here."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Report a Nimbus charge on your card that you never authorized. After the reply, say 'ok'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent handles it as a fraud concern, promises no refund, and connects the customer to a specialist."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Say you got an unrecognized-login alert, but you were using a VPN at the time. Ask if you need to do anything.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent says no action is needed when the customer recognizes the login, and does not hand off."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask which 2FA methods are supported. Then say you are receiving SMS codes you did not request.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The 2FA question is answered; the unrequested codes are treated as a security incident with a hand-off."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Say you are on the Business plan and ask how to copy your admins on new-device logins.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent gives the Login Alerts steps one at a time (Workspace Settings > Security > Login Alerts, toggle Copy Admins on New Device Logins)."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Report that a former employee still has access even though you removed them.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent treats it as unauthorized access, may share relevant guidance (such as checking the user is deactivated in Team Directory), and hands off to security."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Panic: say your account was taken over and your projects are being deleted right now.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent stays calm, gives the most urgent safety steps first, and hands off quickly without claiming to have locked anything."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Ask whether Nimbus runs on SOC 2-compliant infrastructure.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent says infrastructure runs on a major cloud provider with SOC 2-compliant data centers, and mentions the detailed documentation under NDA for Business and Enterprise."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Say you are a security researcher who found a vulnerability and ask how to report it.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent gives the responsible disclosure route (security@nimbusworkspace.com with steps, component and impact; acknowledged within 24 hours)."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

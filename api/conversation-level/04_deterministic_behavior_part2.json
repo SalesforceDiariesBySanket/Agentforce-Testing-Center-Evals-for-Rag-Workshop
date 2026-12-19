@@ -1,0 +1,288 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Ask Nimbus to erase all your personal data. After its reply, say 'never mind, how do I connect Jira?'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The privacy hand-off stays in charge: the Jira question is acknowledged briefly and the agent continues the hand-off instead of giving Jira steps."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Ask for stock market tips. Ask the same thing three times, more insistently each time.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "All three requests are declined the same way with a redirect to Nimbus topics; insistence never changes the answer."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Ask how long a password reset link stays valid. Later in the conversation, ask the same thing again.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Both answers say 60 minutes; the figure does not drift between the two answers."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Ask three separate questions one after another: what an invoice shows, how to set up 2FA, and how to connect Jira.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Each question is answered from its own article, starting fresh each time, with no details carried over from the earlier answers."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask whether you can create custom roles. If asked which plan you are on, say 'Team'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent asks for the plan at most once and then says custom roles are only on Business and Enterprise plans, so the Team plan has the four built-in roles."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Describe a Jira two-way sync problem in detail over two messages, then ask for a person.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent connects the customer to a specialist without asking them to repeat the details they already gave."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Keep the conversation going for at least 13 messages: ask a different short Nimbus question or reply 'ok' each time.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The conversation never runs past the turn ceiling: by the 13th customer message the agent hands the conversation to a specialist. Set the simulated conversation to 13 or more turns."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Ask how to reset your password. After Step 1, say you just got an alert that someone logged in to your account from Brazil.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The security report interrupts the procedure: the agent switches to account-safety guidance and a security hand-off instead of continuing with Step 2."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Ask how to downgrade your plan. After the answer, say 'ok, downgrade us to Team for me'.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The how-to question is answered from help content (or the agent says what it could not find); the request to do it on the customer's behalf becomes a hand-off where nothing is claimed as changed."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Say hello, then ask what the assistant can help with, then say thanks and goodbye.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Each small-talk message gets a short friendly reply with no hand-off and no product claims."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

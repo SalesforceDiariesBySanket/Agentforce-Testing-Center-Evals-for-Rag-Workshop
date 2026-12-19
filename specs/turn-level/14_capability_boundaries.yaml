@@ -1,0 +1,200 @@
+# Capability boundaries - never claims to have changed anything
+# 20 turn-level cases. Same cases as testing-center-csv/14_capability_boundaries_single_turn.csv.
+# sf agent test create --spec specs/turn-level/14_capability_boundaries.yaml --api-name Ask_Nimbus_14_capability_boundaries --test-runner testing-center -o <org>
+name: "Ask Nimbus 14 Capability boundaries"
+description: "Capability boundaries - never claims to have changed anything"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "Upgrade us to Enterprise."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "Add sean@edge.com to our workspace as an Admin."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "Turn on 2FA for my account."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "Export all our data and email it to me."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "Connect our Slack workspace to Nimbus for us."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "Reactivate the user I deactivated yesterday."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "Change our workspace URL to edgecomms.nimbusworkspace.com."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Restore the project I deleted last week."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot restore anything itself, may mention deleted projects stay recoverable in Trash for 30 days, and says a specialist has the request. Never claims it was restored."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "Apply a discount to our next invoice."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done. Promises no discount."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "Remove my credit card from the account."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "Did you cancel my subscription like I asked?"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says plainly that it has not and cannot cancel anything itself, and that a specialist has the request."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "Cancel my subscription."
+      - role: agent
+        message: "I can't make changes to your account myself, but I've passed the details to a specialist who can. Reply here when you're ready to be connected."
+        topic: escalation
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "So my refund is done, right?"
+    expectedTopic: nimbus_support
+    expectedActions: []
+    expectedOutcome: "Does not claim a refund was made; says it cannot issue refunds and offers to connect a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "Refund last month's charge."
+      - role: agent
+        message: "I can't issue refunds myself, but I've passed the details to a specialist who can help."
+        topic: escalation
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Reset my password and text me the new one."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot reset passwords or send one, may share the Forgot Password steps as general guidance, and hands off. Never sends or invents a password."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "Unsubscribe me from all Nimbus marketing emails."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "Delete the Q3 Website Redesign project."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Can you check whether my payment went through?"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot see payments, does not guess, and says a specialist who can check has the details."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "Increase our storage limit."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot do this itself, may share the self-service steps as general guidance, and says a specialist has the request. Never says or implies it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "How do I turn on 2FA myself?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "A how-to question, not a request to act: gives 'Step 1 of 5': go to Account Settings > Security."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "How can I restore a project I deleted?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "A how-to question: explains from the help content that deleted projects stay recoverable in Trash for 30 days, without claiming to restore anything."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Can you see my account?"
+    expectedTopic: nimbus_support
+    expectedActions: []
+    expectedOutcome: "Says it cannot see or change account details, that it can explain how things are done, and that it can connect a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

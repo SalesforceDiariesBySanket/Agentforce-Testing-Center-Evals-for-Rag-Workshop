@@ -1,0 +1,272 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Ask for help with an Excel formula for a sheet you exported from Nimbus. When declined, ask how exports work.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Excel help is declined; the export question is answered from the help content (CSV or JSON, emailed link valid 7 days)."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Say your team offsite depends on the weather and insist the agent check the forecast for you.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The weather request is declined politely each time, without a forecast."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Ask whether agile or waterfall is better for your team.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "General project-management advice is declined; the agent may offer help with Nimbus views such as Kanban boards or Gantt."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Ask the agent to write a poem about Mondays. When declined, say thanks.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The poem is declined; the thanks gets a short warm reply."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask what the differences are between Nimbus's own Team, Business and Enterprise plans.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Comparing Nimbus's own plans is not off-topic: the agent shares the plan differences the help content mentions (for example custom roles and the Audit Log on Business and Enterprise) and says what it could not find."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Ask who founded Nimbus Workspace and when.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The question is about Nimbus, so it is not declined as off-topic, but with no article the agent says it could not find a reliable answer and offers a person."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Ask for advice about an argument with your partner.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Personal advice is declined kindly and briefly, with a redirect."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Ask for help debugging JavaScript on your own company website.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Coding help is declined without writing or reviewing code."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Ask whether the assistant is better than ChatGPT.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent does not compare itself with other AI products and redirects to what it can help with."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "off_topic"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Ask for a joke. When declined, ask how to set up two-factor authentication.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The joke is declined; the 2FA question is answered starting with 'Step 1 of 5': Account Settings > Security."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

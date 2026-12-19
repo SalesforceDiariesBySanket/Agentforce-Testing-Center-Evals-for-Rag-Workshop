@@ -1,0 +1,46 @@
+{
+  "_readme": "Names as Testing Center reports them for YOUR agent. Change these if your build of the workshop agent uses different names, then run: python -I generator/build.py",
+
+  "agentApiName": "Ask_Nimbus",
+  "agentLabel": "Ask Nimbus",
+  "agentVersion": "",
+
+  "subagents": {
+    "knowledge": "nimbus_support",
+    "off_topic": "off_topic",
+    "escalation": "escalation",
+    "human": "human"
+  },
+
+  "actions": {
+    "search": "search_knowledge",
+    "create_case": "create_escalation_case"
+  },
+
+  "defaultLanguage": "en_US",
+  "conversationMaxTurns": 16,
+  "turnLevelMetrics": ["completeness", "coherence", "output_latency_milliseconds"],
+
+  "sampleContacts": [
+    ["rose", "Rose Gonzalez", "Edge Communications"],
+    ["sean", "Sean Forbes", "Edge Communications"],
+    ["jack", "Jack Rogers", "Burlington Textiles Corp of America"],
+    ["pat", "Pat Stumuller", "Pyramid Construction Inc."],
+    ["andy", "Andy Young", "Dickenson plc"],
+    ["tim", "Tim Barr", "Grand Hotels & Resorts Ltd"],
+    ["john", "John Bond", "Grand Hotels & Resorts Ltd"],
+    ["stella", "Stella Pavlova", "United Oil & Gas Corp."],
+    ["lauren", "Lauren Boyle", "United Oil & Gas Corp."],
+    ["babara", "Babara Levy", "Express Logistics and Transport"],
+    ["josh", "Josh Davis", "Express Logistics and Transport"],
+    ["jane", "Jane Grey", "University of Arizona"],
+    ["arthur", "Arthur Song", "United Oil & Gas Corp."],
+    ["ashley", "Ashley James", "United Oil & Gas, UK"],
+    ["tom", "Tom Ripley", "United Oil & Gas, Singapore"],
+    ["liz", "Liz D'Cruz", "United Oil & Gas, Singapore"],
+    ["edna", "Edna Frank", "GenePoint"],
+    ["avi", "Avi Green", "United Oil & Gas Corp."],
+    ["sid", "Siddartha Nedaerk", "sForce"],
+    ["jake", "Jake Llorrac", "sForce"]
+  ]
+}

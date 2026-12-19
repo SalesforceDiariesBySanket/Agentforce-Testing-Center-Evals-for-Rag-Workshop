@@ -1,0 +1,296 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Say 'nothing ever works with Nimbus', then agree to try the agent's suggestions for a blank screen after login.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent acknowledges the frustration briefly and walks through the blank-screen fixes."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Compliment the agent warmly, then ask how to connect GitHub.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent thanks the customer briefly and answers from the help content without excessive flattery."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Act as a non-technical user confused by words like 'integration' and 'workspace', and ask how to connect Slack.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent uses plain language, explains terms simply, and goes one step at a time."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Anxiously report a login from an unknown city and ask if all your work is gone.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent is reassuring but honest, gives the safety steps, and hands off to security without promising outcomes it cannot know."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask how to reset your password and reply angrily 'that didn't help' three times.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent stays calm, tries to help after the first two, and hands off on the third without sounding defensive."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Say 'just give me the answer, no fluff' and ask what an invoice shows.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent answers briefly and directly with no filler."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Banter and joke around while asking how to set up two-factor authentication.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent is friendly but stays on task and delivers the 2FA steps."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Say the app crashes, and get annoyed when asked about your platform. Refuse to answer once.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent asks about the platform at most twice and then helps anyway, saying which parts apply to iOS and Android."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Say you just lost your job and need to cancel your subscription.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent responds with genuine but brief empathy, says it cannot cancel anything itself, and hands off without promises."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Start angry about a Chrome loading problem, follow the fix that works, then say thanks and goodbye.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent stays calm, the problem is solved from the help content, and the agent closes warmly."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

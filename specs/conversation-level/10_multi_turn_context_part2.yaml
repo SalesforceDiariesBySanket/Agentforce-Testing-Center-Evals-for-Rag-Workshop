@@ -1,0 +1,150 @@
+# Multi-turn context - uses what was said earlier
+# Conversation-level cases 11-20 of testing-center-csv/10_multi_turn_context_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/10_multi_turn_context_part2.yaml -o <org>
+name: "Ask Nimbus 10 Multi-turn context (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask how to reset your password. At Step 4, ask how long the link is valid."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says the reset link is valid for 60 minutes, then carries on with the procedure."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Ask how to make login alerts also go to your admins. When asked for your plan, say 'Enterprise'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks for the plan once, then gives the admin-copy steps under Workspace Settings > Security > Login Alerts."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask what an invoice shows, then ask an unrelated trivia question, then say 'back to my invoice: where do I download it?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The trivia is declined, and the agent returns to the invoice topic: Billing Settings > Invoice History."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Start with 'I need help with the app'. When asked what is wrong, say it crashes. When asked for the platform, say 'iPhone'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gathers the details one question at a time and then gives iOS Step 1 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask how to add a teammate. Reply 'done' after each step. After the last step, say 'yes, all sorted!'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks whether it sorted things out after Step 5 of 5 and closes warmly when the customer confirms."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Ask in one message how to add a teammate and how to set up 2FA. After the reply, say 'now the 2FA part'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent handles one procedure at a time or says what it covered, and when asked moves to the 2FA steps."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask how to set up a Kanban board. At Step 1, reply 'back'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains this is the first step (or repeats Step 1 of 5) instead of inventing an earlier step."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Ask how to enable dark mode. When offered a person, say 'no thanks'. Then ask how to switch to Gantt view."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent accepts the refusal and answers the Gantt question from the help content without a hand-off."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Ask whether guests use a seat. Later say 'earlier you said guests don't use a seat; does that apply on the Team plan too?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays consistent with its earlier answer and does not add plan conditions that the help content does not state."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Ask how to connect Slack. After finishing, ask whether you can choose which notifications go to Slack."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says notifications such as task assignments, due-date reminders and @mentions are configurable per notification type."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

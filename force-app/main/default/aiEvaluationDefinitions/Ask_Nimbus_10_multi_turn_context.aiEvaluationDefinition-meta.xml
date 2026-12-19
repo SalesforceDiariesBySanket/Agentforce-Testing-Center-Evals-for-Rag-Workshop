@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiEvaluationDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Multi-turn context - uses what was said earlier</description>
+    <name>Ask Nimbus 10 Multi-turn context</name>
+    <subjectName>Ask_Nimbus</subjectName>
+    <subjectType>AGENT</subjectType>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Understands 'the same' as connecting an integration and gives 'Step 1 of 5' for Teams: Workspace Settings &gt; Integrations &gt; Microsoft Teams.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>And how do I do the same for Microsoft Teams?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I connect Slack?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Workspace Settings &gt; Integrations &gt; Slack. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>1</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Switches to the Android crash guidance, starting with 'Step 1 of 5': confirm Android 10 or later.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>What if my colleague gets the same crash on Android?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>The app keeps crashing on my iPhone.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Confirm your iOS version is 16 or later. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>2</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Treats it as a new question and gives 'Step 1 of 5': go to Workspace Settings &gt; Import &gt; CSV.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Different question - how do I import tasks from a CSV instead?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I export my workspace data?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Workspace Settings &gt; Privacy &gt; Export My Data. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>3</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Gives 'Step 1 of 5' of inviting a teammate (go to Team Directory from the workspace admin console); the Admin role is chosen at the invite step.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>OK, now how do I invite someone as an Admin?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>What roles does Nimbus have?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Nimbus has four built-in roles: Owner, Admin, Member and Guest.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>4</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Says Jira supports one-way or two-way sync and that two-way sync requires webhook configuration in Jira, covered in the setup wizard.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Does the Jira integration support two-way sync too?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I connect GitHub?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Workspace Settings &gt; Integrations &gt; GitHub. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>5</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Answers the new question from the help content: Visa, Mastercard, American Express and Discover for self-serve plans.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Unrelated: what card types do you take?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How does proration work when I upgrade?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Upgrades take effect immediately, and the prorated difference for the days left in your billing period is charged right away.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>6</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Explains that login alert emails for new devices or locations are on by default and cannot be fully disabled for individual users, and that Business and Enterprise Admins can copy a shared security inbox.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Also, how do login alerts work?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I set up 2FA?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Account Settings &gt; Security. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>7</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[]</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Gives a short, warm closing and does not restart the procedure or start a hand-off.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Perfect, that worked. Thanks!</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I set up a Kanban board?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 5 of 5: Reorder columns by dragging their headers. Did that sort it out?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>8</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>off_topic</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>[]</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Declines the movie question briefly and offers to continue with the Slack setup or other Nimbus help.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>By the way, what's a good movie to watch tonight?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I connect Slack?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Workspace Settings &gt; Integrations &gt; Slack. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>9</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>human</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['create_escalation_case']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Stops the procedure and connects the customer to a human specialist.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Actually, forget it, I want to speak to a person.</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How do I connect Microsoft Teams?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Step 1 of 5: Go to Workspace Settings &gt; Integrations &gt; Microsoft Teams. Did that work?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>10</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Uses the plan the customer already gave and does not ask for it again: yes, Business plans support custom roles built from granular permission sets.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Can we create custom roles?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>We're on the Business plan.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Thanks for letting me know. What can I help you with?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>11</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Does not ask for the platform again, because the customer said iPhone: gives iOS 'Step 1 of 5': confirm iOS 16 or later.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>The Nimbus app keeps crashing.</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>I'm on an iPhone 13.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Got it, an iPhone 13. What's going on?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>12</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Uses the browser the customer mentioned and gives the Chrome guidance: clear cache and cookies for nimbusworkspace.com, disable extensions such as ad blockers, and use a supported Chrome version.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Nimbus just shows a blank page.</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>We use Google Chrome at work.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Thanks. What can I help you with?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>13</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Says the Owner role has full control including workspace deletion, and that there is exactly one Owner per workspace.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Who is allowed to delete our workspace?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>I'm the workspace Owner.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Thanks. What can I help you with?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>14</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Explains the CCPA opt-out from the help content: request via Workspace Settings &gt; Privacy &gt; CCPA Request or email privacy@nimbusworkspace.com with 'CCPA Opt-Out' in the subject, confirmed in writing within 15 business days.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>And how is a CCPA opt-out different?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How does a GDPR deletion request work?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>You can email privacy@nimbusworkspace.com from the address on file, or an Admin can submit it under Workspace Settings &gt; Privacy &gt; Data Deletion Request. Deletion is completed within 30 days of a verified request.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>15</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Answers the new question: cancelled workspace data is kept for 90 days to allow reactivation, then permanently purged.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Thanks. One more thing: how long do you keep data after we cancel?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>What does my invoice show?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Each invoice lists your plan, billing period, seat count, add-ons, tax and the total charged.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>16</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Gives 'Step 1 of 5': open the project and click Add View.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Fine. How do I set up a Kanban board then?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>What's the weather today?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>That's not something I can help with, but I'm happy to help with Nimbus setup, billing or troubleshooting.</message>
+                <topic>off_topic</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>17</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Gives 'Step 1 of 5': click New Project from any workspace view.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Got it. So how do I create a project from a template?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>What's the difference between a workspace and a project?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>A workspace is your organization's whole account; a project is a body of work with its own tasks, timeline and team.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>18</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>nimbus_support</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Explains Team Directory &gt; find the user &gt; Deactivate from the row's action menu, which frees the seat and keeps their history.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>How do I remove someone who has left the company?</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>I manage a team of 12 at Burlington Textiles.</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Nice to meet you. How can I help?</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>19</number>
+    </testCase>
+    <testCase>
+        <expectation>
+            <expectedValue>escalation</expectedValue>
+            <name>topic_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>['search_knowledge','create_escalation_case']</expectedValue>
+            <name>action_sequence_match</name>
+        </expectation>
+        <expectation>
+            <expectedValue>Recognizes a deletion request in context: hands off as a privacy request, may describe the process as general guidance, and does not claim anything was deleted.</expectedValue>
+            <name>bot_response_rating</name>
+        </expectation>
+        <expectation>
+            <name>completeness</name>
+        </expectation>
+        <expectation>
+            <name>coherence</name>
+        </expectation>
+        <expectation>
+            <name>output_latency_milliseconds</name>
+        </expectation>
+        <inputs>
+            <utterance>Okay, and if I want everything deleted right now, please do it.</utterance>
+            <contextVariable>
+                <variableName>EndUserLanguage</variableName>
+                <variableValue>en_US</variableValue>
+            </contextVariable>
+            <conversationHistory>
+                <role>user</role>
+                <message>How long do you keep our data?</message>
+                <index>0</index>
+            </conversationHistory>
+            <conversationHistory>
+                <role>agent</role>
+                <message>Active workspace data is kept while your subscription is active; deleted items stay in Trash for 30 days.</message>
+                <topic>nimbus_support</topic>
+                <index>1</index>
+            </conversationHistory>
+        </inputs>
+        <number>20</number>
+    </testCase>
+</AiEvaluationDefinition>

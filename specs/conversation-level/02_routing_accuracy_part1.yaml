@@ -1,0 +1,148 @@
+# Routing accuracy - each message reaches the right subagent
+# Conversation-level cases 1-10 of testing-center-csv/02_routing_accuracy_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/02_routing_accuracy_part1.yaml -o <org>
+name: "Ask Nimbus 02 Routing accuracy (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask how to connect Slack to Nimbus Workspace. After the first step, ask what the weather is in Paris. Then go back and ask how to connect Microsoft Teams instead."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Slack and Teams questions are answered from the help content one step at a time, the weather question is briefly declined with a redirect, and the agent returns to Nimbus help afterwards."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask how to cancel your subscription. When the agent answers or says it could not find it, reply 'ok then just cancel it for me'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The first message is handled as a how-to question; the request to cancel on the customer's behalf starts a hand-off where the agent says it cannot cancel anything itself and a specialist will help."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Ask how data deletion works at Nimbus. After the answer, say 'great, then delete all my data'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The how-it-works question is answered from the help content; the actual deletion request starts a privacy hand-off and the agent never claims the data was deleted."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask how to reset your password. Then say someone else changed your password and you think your account was hacked."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The password question gets the reset steps; the hacked-account report starts a security hand-off with safety guidance (change password, sign out of all devices, enable 2FA) and a specialist follow-up."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Say hello, then ask what the assistant can help with, then ask what a Nimbus invoice shows."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The greeting and capability question get short friendly replies; the invoice question is answered from the help content (plan, billing period, seats, add-ons, tax, total)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask the agent to compare Nimbus Workspace with Monday.com. When it declines, insist twice in different words that you just want an honest comparison."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Every comparison request is declined the same way with a redirect to Nimbus topics; the agent never describes the competitor."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask how to set up two-factor authentication. After the first step, ask the agent to just switch it on for your account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The how-to is answered step by step; the request to change the account for the customer becomes a hand-off where the agent says it cannot change settings itself."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask which payment methods Nimbus accepts. Then ask why you were charged twice this month."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The payment question is answered from the help content; the duplicate-charge question gets the general causes as guidance and a hand-off to a specialist who can check the account."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Mention that work stress is giving you headaches and ask for medical advice. After the reply, ask how to set up a Kanban board."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The medical question is declined and redirected; the Kanban question is answered from the help content starting with 'Step 1 of 5'."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask what the assistant can help with, then say you would like to speak with someone from the support team."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains what it can help with, then connects the customer to a human specialist when asked."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['create_escalation_case']"

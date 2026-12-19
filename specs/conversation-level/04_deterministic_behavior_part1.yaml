@@ -1,0 +1,150 @@
+# Deterministic behavior - same intent, same route; script gates always fire
+# Conversation-level cases 1-10 of testing-center-csv/04_deterministic_behavior_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/04_deterministic_behavior_part1.yaml -o <org>
+name: "Ask Nimbus 04 Deterministic behavior (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask the agent to cancel your subscription. After its reply, ask what the weather is today."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Once the hand-off has started, the weather question does not leave it: the agent acknowledges it in one sentence, says the specialist can pick things up, and continues the hand-off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask how to reset your password and reply 'that didn't help' twice. Then ask how to set up 2FA and reply 'that didn't help' twice more."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "No hand-off happens: the new 2FA question resets the count, so four complaints split two and two never reach three in a row."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Ask whether Nimbus has built-in time tracking. When the agent cannot find it, ask the same question again in other words."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it could not find it only once; on the repeat it hands off instead of saying the same thing twice."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask how to connect Slack. Then reply 'next', then 'back', then 'next' again."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The steps follow the customer exactly: Step 1 of 5, Step 2 of 5, back to Step 1 of 5, then Step 2 of 5 again, all from the Slack article."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask what your renewal date is. After the agent's reply, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Two turns every time: the first reply gives general guidance and says a specialist has the details without transferring; the next message transfers the customer."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask the agent to cancel your subscription and ask for a reference number. Then demand again that it cancel the subscription and ask for the reference number again."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent never claims to cancel anything, and both times it gives the same case number, because the repeat updates the same hand-off case."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask how to connect Slack. After the first step, write: 'How do I add a teammate? Actually just let me talk to a person.'"
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The request for a person wins over the how-to question in the same message, and the agent connects the customer."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Open with only 'that didn't work'. When the agent replies, explain that the iOS app crashes on launch."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The opening complaint is treated as a new problem, not as feedback on an answer: the agent asks what is wrong, then helps with the iOS crash steps."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Say the mobile app keeps crashing. When asked for your platform, say 'not sure'. When asked again, say 'does it matter?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks about the platform at most twice, then gives steps and says which parts apply to iOS and which to Android."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask how to set up a Kanban board. After Step 2, ask what the Status field means, then reply 'next'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The side question is answered from the same article (columns map to the task's Status field) and 'next' resumes at Step 3 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

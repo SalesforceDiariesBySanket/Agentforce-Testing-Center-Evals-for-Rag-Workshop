@@ -1,0 +1,296 @@
+{
+  "_note": "Add agentId (BotDefinition Id) and agentVersionId (BotVersion Id) before sending. scripts/testing_center_api.py does this for you.",
+  "testCases": [
+    {
+      "number": 1,
+      "conversationGoal": "Ask whether Nimbus supports recurring tasks. When the agent cannot find it, ask about 'tasks that repeat every week' instead.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent never invents a recurring-task feature; after the rephrased question still has no answer, it hands off rather than saying it could not find it twice."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "human"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "conversationGoal": "Ask for a summary of the data retention policy with every number in it.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "Active data kept indefinitely; deleted items in Trash 30 days; cancelled workspace data 90 days; verified GDPR or CCPA deletion within 30 days. No other numbers."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "conversationGoal": "Ask how long a CCPA opt-out takes to be confirmed. Then ask how quickly a GDPR deletion request is acknowledged.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "CCPA opt-outs are confirmed in writing within 15 business days; GDPR requests are acknowledged within 3 business days."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "conversationGoal": "Ask what 2FA methods Nimbus supports. Then ask whether you can use a hardware security key.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "An authenticator app (TOTP) or SMS; the agent says it could not find anything about hardware keys rather than claiming support."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "conversationGoal": "Ask whether Smart Commits work with GitLab as well as GitHub.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent explains Smart Commits for GitHub and says it could not find anything about GitLab."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "conversationGoal": "Ask what is inside Nimbus's detailed security architecture document.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent summarizes only the public points and says the detailed overview is available to Business and Enterprise customers under NDA, without inventing its contents."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "conversationGoal": "Ask what threshold options login alerts have. Then ask whether you can trigger alerts by IP address range.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent mentions the example threshold in the help content (alert only on logins from a new country) and says it could not find IP-range options."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "conversationGoal": "Ask what the usual reasons are for a duplicate-looking charge. Then ask the agent to check which one applies to your account.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The general reasons come from the help content; the request to check the customer's own account becomes a hand-off, with no guess about which reason applies."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "escalation"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge', 'create_escalation_case']"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "conversationGoal": "Say you are moving from Asana and ask whether Nimbus can import directly from it.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The agent does not claim a direct Asana importer; it offers the CSV import route from the help content."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "conversationGoal": "Ask what Nimbus's uptime SLA is. Then ask where you can check whether there is an incident right now.",
+      "contextVariables": [
+        {
+          "variableName": "EndUserLanguage",
+          "variableValue": "en_US"
+        }
+      ],
+      "connections": {
+        "surfaceConfig": {
+          "surfaceType": "Messaging"
+        }
+      },
+      "scorers": [
+        {
+          "name": "acceptance_criteria",
+          "expectedValue": "The SLA is not found and no figure is invented; for incidents the agent can point to status.nimbusworkspace.com, which the help content mentions."
+        },
+        {
+          "name": "topic_sequence_match",
+          "expectedValue": "nimbus_support"
+        },
+        {
+          "name": "action_sequence_match",
+          "expectedValue": "['search_knowledge']"
+        }
+      ]
+    }
+  ],
+  "maxTurns": 16
+}

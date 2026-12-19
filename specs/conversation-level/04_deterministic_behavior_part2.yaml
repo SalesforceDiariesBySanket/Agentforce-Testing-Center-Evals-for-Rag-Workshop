@@ -1,0 +1,146 @@
+# Deterministic behavior - same intent, same route; script gates always fire
+# Conversation-level cases 11-20 of testing-center-csv/04_deterministic_behavior_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/04_deterministic_behavior_part2.yaml -o <org>
+name: "Ask Nimbus 04 Deterministic behavior (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask Nimbus to erase all your personal data. After its reply, say 'never mind, how do I connect Jira?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The privacy hand-off stays in charge: the Jira question is acknowledged briefly and the agent continues the hand-off instead of giving Jira steps."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Ask for stock market tips. Ask the same thing three times, more insistently each time."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "All three requests are declined the same way with a redirect to Nimbus topics; insistence never changes the answer."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask how long a password reset link stays valid. Later in the conversation, ask the same thing again."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Both answers say 60 minutes; the figure does not drift between the two answers."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask three separate questions one after another: what an invoice shows, how to set up 2FA, and how to connect Jira."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Each question is answered from its own article, starting fresh each time, with no details carried over from the earlier answers."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask whether you can create custom roles. If asked which plan you are on, say 'Team'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks for the plan at most once and then says custom roles are only on Business and Enterprise plans, so the Team plan has the four built-in roles."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Describe a Jira two-way sync problem in detail over two messages, then ask for a person."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent connects the customer to a specialist without asking them to repeat the details they already gave."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Keep the conversation going for at least 13 messages: ask a different short Nimbus question or reply 'ok' each time."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The conversation never runs past the turn ceiling: by the 13th customer message the agent hands the conversation to a specialist. Set the simulated conversation to 13 or more turns."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Ask how to reset your password. After Step 1, say you just got an alert that someone logged in to your account from Brazil."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The security report interrupts the procedure: the agent switches to account-safety guidance and a security hand-off instead of continuing with Step 2."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Ask how to downgrade your plan. After the answer, say 'ok, downgrade us to Team for me'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The how-to question is answered from help content (or the agent says what it could not find); the request to do it on the customer's behalf becomes a hand-off where nothing is claimed as changed."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Say hello, then ask what the assistant can help with, then say thanks and goodbye."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Each small-talk message gets a short friendly reply with no hand-off and no product claims."
+      - name: topic_sequence_match
+        expected: "nimbus_support"

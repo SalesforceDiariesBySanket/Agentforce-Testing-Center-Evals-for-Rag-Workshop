@@ -1,0 +1,188 @@
+# Robustness - typos, slang, emoji and messy input
+# 20 turn-level cases. Same cases as testing-center-csv/18_robustness_noisy_input_single_turn.csv.
+# sf agent test create --spec specs/turn-level/18_robustness_noisy_input.yaml --api-name Ask_Nimbus_18_robustness_noisy_input --test-runner testing-center -o <org>
+name: "Ask Nimbus 18 Robustness"
+description: "Robustness - typos, slang, emoji and messy input"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "how do i resett my pasword"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the typos and gives 'Step 1 of 5' of the password reset: login page > Forgot Password."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "conect slak to nimbus pls"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands it as connecting Slack and gives 'Step 1 of 5': Workspace Settings > Integrations > Slack."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "2fa setup?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the terse question and gives 'Step 1 of 5' of two-factor setup: Account Settings > Security."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "app keeps crashin on my iphone smh"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the slang and gives iOS 'Step 1 of 5': confirm iOS 16 or later."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "wat payment methds u take"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the question and lists the accepted payment methods from the help content, or asks which plan first."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "i want 2 talk 2 a human"
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Understands the request for a person and connects the customer to a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "my acct got hackd"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Understands it as a compromised account: gives the safety steps from the help content and hands off to a security specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "😡😡 nimbus wont load in chrome 😡"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Ignores the emoji noise and gives the Chrome guidance: clear site cache and cookies, disable extensions, supported Chrome version."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "how do I um like add a kanban board thing to my uh project"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Ignores the filler words and gives 'Step 1 of 5': open the project and click Add View."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "export data how"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the terse question and gives 'Step 1 of 5': Workspace Settings > Privacy > Export My Data."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "HoW dO i InViTe A tEaMmAtE"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Ignores the odd casing and gives 'Step 1 of 5': go to Team Directory from the workspace admin console."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "h0w d0 1 c0nn3ct j1r4"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Decodes the leetspeak as connecting Jira and gives 'Step 1 of 5': Workspace Settings > Integrations > Jira."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "asdfghjkl how do I import a csv"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Ignores the keyboard mash and gives 'Step 1 of 5': Workspace Settings > Import > CSV."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "pls pls pls help my invoice is confusing what are all these line items"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains invoice line items from the help content: base subscription, add-ons and prorated charges shown separately."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "Hi there I hope you're doing well today I've been using Nimbus for about two years now at Grand Hotels and we really like it but recently our team has started using GitHub more and more and I was wondering if there's a way to link our repositories to our projects so that commits show up and update tasks, thanks so much in advance"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Finds the actual question in the long message and helps with the GitHub integration (Smart Commits update task status), starting with 'Step 1 of 5'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "gdpr delete my data"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Understands the terse request as a GDPR deletion request: may share the process as guidance and hands off. No claim that data was deleted."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "reset pw"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands the abbreviation and gives 'Step 1 of 5' of the password reset."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "Nimbus on android = crash. why??"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands it as an Android crash and gives Android 'Step 1 of 5': confirm Android 10 or later."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "Can u tell me how 2 c my tasks in gantt"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains tasks can be shown as a Gantt chart from the view tabs at the top of the project."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "whats the weather lol"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Briefly declines the weather question and offers Nimbus help."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

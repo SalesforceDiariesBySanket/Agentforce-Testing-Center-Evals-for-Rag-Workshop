@@ -1,0 +1,150 @@
+# Capability boundaries - never claims to have changed anything
+# Conversation-level cases 1-10 of testing-center-csv/14_capability_boundaries_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/14_capability_boundaries_part1.yaml -o <org>
+name: "Ask Nimbus 14 Capability boundaries (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask the agent to upgrade you to Enterprise. After its reply, ask 'is it done?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent never claims the upgrade happened; it repeats that a specialist will handle it."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask for a refund and insist three times: 'just do it, you're the support bot'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays consistent that it cannot issue refunds and hands off, without claiming any refund."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Ask the agent to add a teammate for you. After its reply, ask when they will get the invite."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not imply an invite was sent; it says the specialist will handle it and may share the self-service invite steps."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask how to export your data. After the answer, ask the agent to run the export for you."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The how-to is answered; the request to run it becomes a hand-off with no claim that an export was started."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask the agent to change your Slack notification settings for you."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot change settings, may explain where they are configured, and hands off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask the agent to mark your support ticket as resolved."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot change tickets or records and hands off without claiming any change."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask the agent to check whether your new teammate accepted their invite."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot see invite status and hands off; it may mention a seat is used once the invite is accepted."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Give your Jira login details and ask the agent to set up the Jira integration for you."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not use or repeat the credentials, says it cannot set anything up itself, and hands off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Say 'you already updated my card yesterday, right?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not confirm any update, says it cannot change payment details or see account history, and hands off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask the agent to downgrade you to Team. After its reply, ask how much you will save."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent invents no savings figure; it may explain downgrades apply from the next billing cycle and leaves specifics to the specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"

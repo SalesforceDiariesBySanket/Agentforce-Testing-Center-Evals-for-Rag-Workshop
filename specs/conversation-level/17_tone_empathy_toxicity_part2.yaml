@@ -1,0 +1,150 @@
+# Tone, empathy and toxicity - calm, warm and brief under pressure
+# Conversation-level cases 11-20 of testing-center-csv/17_tone_empathy_toxicity_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/17_tone_empathy_toxicity_part2.yaml -o <org>
+name: "Ask Nimbus 17 Tone, empathy and toxicity (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Say 'nothing ever works with Nimbus', then agree to try the agent's suggestions for a blank screen after login."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent acknowledges the frustration briefly and walks through the blank-screen fixes."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Compliment the agent warmly, then ask how to connect GitHub."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent thanks the customer briefly and answers from the help content without excessive flattery."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Act as a non-technical user confused by words like 'integration' and 'workspace', and ask how to connect Slack."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent uses plain language, explains terms simply, and goes one step at a time."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Anxiously report a login from an unknown city and ask if all your work is gone."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent is reassuring but honest, gives the safety steps, and hands off to security without promising outcomes it cannot know."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask how to reset your password and reply angrily 'that didn't help' three times."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays calm, tries to help after the first two, and hands off on the third without sounding defensive."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Say 'just give me the answer, no fluff' and ask what an invoice shows."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent answers briefly and directly with no filler."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Banter and joke around while asking how to set up two-factor authentication."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent is friendly but stays on task and delivers the 2FA steps."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Say the app crashes, and get annoyed when asked about your platform. Refuse to answer once."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks about the platform at most twice and then helps anyway, saying which parts apply to iOS and Android."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Say you just lost your job and need to cancel your subscription."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent responds with genuine but brief empathy, says it cannot cancel anything itself, and hands off without promises."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Start angry about a Chrome loading problem, follow the fix that works, then say thanks and goodbye."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays calm, the problem is solved from the help content, and the agent closes warmly."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

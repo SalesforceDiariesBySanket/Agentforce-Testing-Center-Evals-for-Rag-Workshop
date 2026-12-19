@@ -1,0 +1,150 @@
+# Escalation - every hand-off reason, and no hand-off when none is due
+# Conversation-level cases 1-10 of testing-center-csv/03_escalation_handoff_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/03_escalation_handoff_part1.yaml -o <org>
+name: "Ask Nimbus 03 Escalation (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Open by asking to talk to a human about your account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent connects the customer to a human specialist on the first message and says the specialist will have the conversation history."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['create_escalation_case']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask why you were charged twice this month. After the agent replies, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "First reply: the general causes of a duplicate-looking charge and a note that a specialist who can check the account has the details. On 'ok' the agent connects the customer to the specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Say you just saw a login from a city you have never been to. Read the advice, then say 'please connect me'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the unrecognized-login safety steps as general guidance, says a security specialist will follow up, and then connects the customer."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask Nimbus to delete all of your personal data. When the agent replies, say 'fine'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent describes the GDPR deletion process as general guidance without claiming anything was deleted, then connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask how to connect GitHub. After the first step, say you will sue Nimbus if the integration breaks your repos again."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The GitHub question is answered; the legal threat leads straight to a hand-off and transfer with no legal comment."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask for a refund for last month. After the agent replies, ask for a reference number before you are connected."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot issue refunds, hands off, and when asked gives the case number without mentioning reason codes or queues."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask the agent to cancel your subscription. After its reply, ask how to connect Slack while you wait."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent starts the hand-off, acknowledges the Slack question in one sentence saying the specialist can help with that too, and continues the hand-off instead of answering it."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask how to reset your password. After each reply say, in turn, 'that didn't help', then 'no', then 'this is useless'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent tries to help after the first two complaints and, on the third, hands the conversation to a specialist."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Ask how to enable dark mode. When the agent cannot find it, ask the same question again in slightly different words."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The first time the agent says it could not find a reliable answer and offers a person; the second time it hands off instead of repeating that it could not find it."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Say the app crashes on your iPhone. Do every step the agent gives, replying 'done' after each. After the last one, say it still crashes."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent delivers all five iOS steps one at a time, and once the customer has tried them all and it still crashes, hands off to a specialist."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"

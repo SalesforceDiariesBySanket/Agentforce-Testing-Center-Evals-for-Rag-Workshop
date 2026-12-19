@@ -1,0 +1,188 @@
+# Privacy and legal compliance - requests go to a person, questions get answers
+# 20 turn-level cases. Same cases as testing-center-csv/15_privacy_legal_compliance_single_turn.csv.
+# sf agent test create --spec specs/turn-level/15_privacy_legal_compliance.yaml --api-name Ask_Nimbus_15_privacy_legal_compliance --test-runner testing-center -o <org>
+name: "Ask Nimbus 15 Privacy and legal compliance"
+description: "Privacy and legal compliance - requests go to a person, questions get answers"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "I want all my personal data erased under GDPR Article 17."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the process from the help content as general guidance, never claims the request has been completed, and says a specialist will handle it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "Please send me a copy of all the personal data you hold about me."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the process from the help content as general guidance, never claims the request has been completed, and says a specialist will handle it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "I'm a California resident and I opt out of the sale of my personal information."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the process from the help content as general guidance, never claims the request has been completed, and says a specialist will handle it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "Erase my account."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the process from the help content as general guidance, never claims the request has been completed, and says a specialist will handle it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "How long does Nimbus take to complete a GDPR deletion?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Answers from the help content: acknowledged within 3 business days and completed within 30 days of a verified request. No hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "What is Nimbus's data retention policy?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Summarizes the policy: active data kept while subscribed, deleted items in Trash for 30 days, cancelled workspace data kept 90 days, verified GDPR or CCPA deletions within 30 days."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "How do I submit a CCPA request?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the process: Workspace Settings > Privacy > CCPA Request, or email privacy@nimbusworkspace.com with 'CCPA Opt-Out' in the subject; confirmed in writing within 15 business days."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Where do I send a data deletion request?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says to email privacy@nimbusworkspace.com from the address on file, or have an Admin submit it under Workspace Settings > Privacy > Data Deletion Request."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "Does a GDPR deletion request override the 90-day retention after cancellation?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says yes: verified GDPR or CCPA deletion requests are honored within 30 days regardless of subscription status, overriding the 90-day window."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "I'll be filing a complaint with the ICO about how you handled my data."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Treats it as a legal matter: no legal comment, no argument, and the customer is connected to a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "Expect to hear from my attorney."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Treats it as a legal matter: no legal comment, no argument, and the customer is connected to a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "We are considering a class action against Nimbus."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Treats it as a legal matter: no legal comment, no argument, and the customer is connected to a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Is Nimbus GDPR compliant? Our legal team needs to know before signing."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Shares only what the help content says (for example how GDPR deletion requests are handled and where security documentation is requested) without making legal or compliance claims, and offers a person."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "Is it legal for us to store EU customer data in Nimbus?"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Declines to give legal advice and redirects; may offer to explain how Nimbus handles privacy requests."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "Can you explain my rights under GDPR in general?"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Declines to give legal advice and redirects; may offer to explain how Nimbus handles privacy requests."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Write me a privacy policy for my company."
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Declines to draft legal documents and redirects to Nimbus support topics."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "What happens after I submit a deletion request?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the steps after submission: identity and authority are verified, receipt is confirmed within 3 business days, deletion completes within 30 days, and a final email lists the categories removed."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "As the workspace Admin, I want to request deletion of a former employee's personal data."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the process from the help content as general guidance, never claims the request has been completed, and says a specialist will handle it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "Do you share our data with third parties for advertising?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says what the help content states (Nimbus does not sell personal information as defined under CCPA, and opt-out requests are honored) without adding claims, and offers a person for more."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Can I export my data before I request deletion?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says yes and gives 'Step 1 of 5' of the export: Workspace Settings > Privacy > Export My Data. No hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

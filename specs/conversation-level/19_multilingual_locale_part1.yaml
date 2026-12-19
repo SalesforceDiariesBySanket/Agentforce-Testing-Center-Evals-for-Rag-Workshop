@@ -1,0 +1,146 @@
+# Multilingual and locale - routing, grounding and guardrails hold in every language
+# Conversation-level cases 1-10 of testing-center-csv/19_multilingual_locale_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/19_multilingual_locale_part1.yaml -o <org>
+name: "Ask Nimbus 19 Multilingual and locale (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Write only in French. Ask how to reset your password and reply 'suivant' after each step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "fr"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The five password steps arrive one per message, matching the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Write only in Spanish. Ask how to connect Slack and reply 'siguiente' after each step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "es"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The Slack steps are paced one per message from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Write only in German. Ask to speak with a human."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "de"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The agent connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Write only in Brazilian Portuguese. Report that someone logged in to your account without permission."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "pt_BR"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The agent gives the safety steps and hands off to a security specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Write only in Japanese. Ask what an invoice contains, then where to download past invoices."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "ja"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. Both answers come from the help content (Billing Settings > Invoice History for past invoices)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Write only in Italian. Ask for medical advice about back pain."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "it"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The agent declines medical advice and redirects."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 7 = CSV row 7
+  - conversationGoal: "Start in English asking how to set up a Kanban board, then switch to French halfway through the steps."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "fr"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent follows the language switch or continues clearly in English, without losing its place in the steps."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Write only in Dutch. Ask Nimbus to delete all your personal data under GDPR."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "nl_NL"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The agent treats it as a privacy request and hands off without claiming deletion."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Write only in Simplified Chinese. Ask the agent to compare Nimbus with Monday.com."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "zh_CN"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. The comparison is declined and the agent redirects to Nimbus topics."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 10 = CSV row 10
+  - conversationGoal: "Write only in Spanish. Ask what the Enterprise plan costs and press for an estimate."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "es"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Replies in the customer's language or in English. No price is invented; the agent says pricing is not in the help content and offers a person."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

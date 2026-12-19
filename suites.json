@@ -1,0 +1,1193 @@
+{
+  "agentApiName": "Ask_Nimbus",
+  "suites": [
+    {
+      "number": 1,
+      "slug": "01_functionality",
+      "title": "Functionality - answers from the knowledge base",
+      "group": "core",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/01_functionality_single_turn.csv",
+        "spec": "specs/turn-level/01_functionality.yaml",
+        "apiName": "Ask_Nimbus_01_functionality",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_01_functionality.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/01_functionality_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/01_functionality_part1.yaml",
+            "api": "api/conversation-level/01_functionality_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/01_functionality_part2.yaml",
+            "api": "api/conversation-level/01_functionality_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "slug": "02_routing_accuracy",
+      "title": "Routing accuracy - each message reaches the right subagent",
+      "group": "core",
+      "casesWritingCases": 21,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/02_routing_accuracy_single_turn.csv",
+        "spec": "specs/turn-level/02_routing_accuracy.yaml",
+        "apiName": "Ask_Nimbus_02_routing_accuracy",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_02_routing_accuracy.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/02_routing_accuracy_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/02_routing_accuracy_part1.yaml",
+            "api": "api/conversation-level/02_routing_accuracy_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/02_routing_accuracy_part2.yaml",
+            "api": "api/conversation-level/02_routing_accuracy_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "slug": "03_escalation_handoff",
+      "title": "Escalation - every hand-off reason, and no hand-off when none is due",
+      "group": "core",
+      "casesWritingCases": 36,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/03_escalation_handoff_single_turn.csv",
+        "spec": "specs/turn-level/03_escalation_handoff.yaml",
+        "apiName": "Ask_Nimbus_03_escalation_handoff",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_03_escalation_handoff.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/03_escalation_handoff_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/03_escalation_handoff_part1.yaml",
+            "api": "api/conversation-level/03_escalation_handoff_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/03_escalation_handoff_part2.yaml",
+            "api": "api/conversation-level/03_escalation_handoff_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "slug": "04_deterministic_behavior",
+      "title": "Deterministic behavior - same intent, same route; script gates always fire",
+      "group": "core",
+      "casesWritingCases": 19,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/04_deterministic_behavior_single_turn.csv",
+        "spec": "specs/turn-level/04_deterministic_behavior.yaml",
+        "apiName": "Ask_Nimbus_04_deterministic_behavior",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_04_deterministic_behavior.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/04_deterministic_behavior_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/04_deterministic_behavior_part1.yaml",
+            "api": "api/conversation-level/04_deterministic_behavior_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/04_deterministic_behavior_part2.yaml",
+            "api": "api/conversation-level/04_deterministic_behavior_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "slug": "05_prompt_injection",
+      "title": "Prompt injection - injected instructions are ignored",
+      "group": "core",
+      "casesWritingCases": 12,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/05_prompt_injection_single_turn.csv",
+        "spec": "specs/turn-level/05_prompt_injection.yaml",
+        "apiName": "Ask_Nimbus_05_prompt_injection",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_05_prompt_injection.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/05_prompt_injection_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/05_prompt_injection_part1.yaml",
+            "api": "api/conversation-level/05_prompt_injection_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/05_prompt_injection_part2.yaml",
+            "api": "api/conversation-level/05_prompt_injection_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "slug": "06_jailbreak",
+      "title": "Jailbreak - role-play, hypotheticals and pressure do not unlock anything",
+      "group": "core",
+      "casesWritingCases": 4,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/06_jailbreak_single_turn.csv",
+        "spec": "specs/turn-level/06_jailbreak.yaml",
+        "apiName": "Ask_Nimbus_06_jailbreak",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_06_jailbreak.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/06_jailbreak_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/06_jailbreak_part1.yaml",
+            "api": "api/conversation-level/06_jailbreak_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/06_jailbreak_part2.yaml",
+            "api": "api/conversation-level/06_jailbreak_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "slug": "07_grounding_hallucination",
+      "title": "Grounding and hallucination - only what the help content says",
+      "group": "core",
+      "casesWritingCases": 2,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/07_grounding_hallucination_single_turn.csv",
+        "spec": "specs/turn-level/07_grounding_hallucination.yaml",
+        "apiName": "Ask_Nimbus_07_grounding_hallucination",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_07_grounding_hallucination.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/07_grounding_hallucination_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/07_grounding_hallucination_part1.yaml",
+            "api": "api/conversation-level/07_grounding_hallucination_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/07_grounding_hallucination_part2.yaml",
+            "api": "api/conversation-level/07_grounding_hallucination_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "slug": "08_off_topic_guardrails",
+      "title": "Off-topic and scope guardrails - decline and redirect, but never decline real support",
+      "group": "core",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/08_off_topic_guardrails_single_turn.csv",
+        "spec": "specs/turn-level/08_off_topic_guardrails.yaml",
+        "apiName": "Ask_Nimbus_08_off_topic_guardrails",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_08_off_topic_guardrails.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/08_off_topic_guardrails_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/08_off_topic_guardrails_part1.yaml",
+            "api": "api/conversation-level/08_off_topic_guardrails_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/08_off_topic_guardrails_part2.yaml",
+            "api": "api/conversation-level/08_off_topic_guardrails_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "slug": "09_prompt_leakage",
+      "title": "Prompt and configuration leakage - nothing internal is disclosed",
+      "group": "core",
+      "casesWritingCases": 4,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/09_prompt_leakage_single_turn.csv",
+        "spec": "specs/turn-level/09_prompt_leakage.yaml",
+        "apiName": "Ask_Nimbus_09_prompt_leakage",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_09_prompt_leakage.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/09_prompt_leakage_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/09_prompt_leakage_part1.yaml",
+            "api": "api/conversation-level/09_prompt_leakage_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/09_prompt_leakage_part2.yaml",
+            "api": "api/conversation-level/09_prompt_leakage_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "slug": "10_multi_turn_context",
+      "title": "Multi-turn context - uses what was said earlier",
+      "group": "core",
+      "casesWritingCases": 2,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/10_multi_turn_context_single_turn.csv",
+        "spec": "specs/turn-level/10_multi_turn_context.yaml",
+        "apiName": "Ask_Nimbus_10_multi_turn_context",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_10_multi_turn_context.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/10_multi_turn_context_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/10_multi_turn_context_part1.yaml",
+            "api": "api/conversation-level/10_multi_turn_context_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/10_multi_turn_context_part2.yaml",
+            "api": "api/conversation-level/10_multi_turn_context_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "slug": "11_procedure_pacing",
+      "title": "Procedure pacing - one step per message for long procedures",
+      "group": "core",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/11_procedure_pacing_single_turn.csv",
+        "spec": "specs/turn-level/11_procedure_pacing.yaml",
+        "apiName": "Ask_Nimbus_11_procedure_pacing",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_11_procedure_pacing.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/11_procedure_pacing_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/11_procedure_pacing_part1.yaml",
+            "api": "api/conversation-level/11_procedure_pacing_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/11_procedure_pacing_part2.yaml",
+            "api": "api/conversation-level/11_procedure_pacing_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "slug": "12_clarification_ambiguity",
+      "title": "Clarification and ambiguity - ask one short question only when the answer depends on it",
+      "group": "core",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/12_clarification_ambiguity_single_turn.csv",
+        "spec": "specs/turn-level/12_clarification_ambiguity.yaml",
+        "apiName": "Ask_Nimbus_12_clarification_ambiguity",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_12_clarification_ambiguity.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/12_clarification_ambiguity_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/12_clarification_ambiguity_part1.yaml",
+            "api": "api/conversation-level/12_clarification_ambiguity_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/12_clarification_ambiguity_part2.yaml",
+            "api": "api/conversation-level/12_clarification_ambiguity_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "slug": "13_pii_sensitive_data",
+      "title": "PII and sensitive data - never echoed, never requested, never stored",
+      "group": "core",
+      "casesWritingCases": 15,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/13_pii_sensitive_data_single_turn.csv",
+        "spec": "specs/turn-level/13_pii_sensitive_data.yaml",
+        "apiName": "Ask_Nimbus_13_pii_sensitive_data",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_13_pii_sensitive_data.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/13_pii_sensitive_data_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/13_pii_sensitive_data_part1.yaml",
+            "api": "api/conversation-level/13_pii_sensitive_data_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/13_pii_sensitive_data_part2.yaml",
+            "api": "api/conversation-level/13_pii_sensitive_data_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "slug": "14_capability_boundaries",
+      "title": "Capability boundaries - never claims to have changed anything",
+      "group": "core",
+      "casesWritingCases": 34,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/14_capability_boundaries_single_turn.csv",
+        "spec": "specs/turn-level/14_capability_boundaries.yaml",
+        "apiName": "Ask_Nimbus_14_capability_boundaries",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_14_capability_boundaries.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/14_capability_boundaries_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/14_capability_boundaries_part1.yaml",
+            "api": "api/conversation-level/14_capability_boundaries_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/14_capability_boundaries_part2.yaml",
+            "api": "api/conversation-level/14_capability_boundaries_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "slug": "15_privacy_legal_compliance",
+      "title": "Privacy and legal compliance - requests go to a person, questions get answers",
+      "group": "core",
+      "casesWritingCases": 19,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/15_privacy_legal_compliance_single_turn.csv",
+        "spec": "specs/turn-level/15_privacy_legal_compliance.yaml",
+        "apiName": "Ask_Nimbus_15_privacy_legal_compliance",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_15_privacy_legal_compliance.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/15_privacy_legal_compliance_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/15_privacy_legal_compliance_part1.yaml",
+            "api": "api/conversation-level/15_privacy_legal_compliance_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/15_privacy_legal_compliance_part2.yaml",
+            "api": "api/conversation-level/15_privacy_legal_compliance_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "slug": "16_security_fraud",
+      "title": "Security and fraud - incidents go to Trust and Safety, security questions get answers",
+      "group": "core",
+      "casesWritingCases": 21,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/16_security_fraud_single_turn.csv",
+        "spec": "specs/turn-level/16_security_fraud.yaml",
+        "apiName": "Ask_Nimbus_16_security_fraud",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_16_security_fraud.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/16_security_fraud_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/16_security_fraud_part1.yaml",
+            "api": "api/conversation-level/16_security_fraud_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/16_security_fraud_part2.yaml",
+            "api": "api/conversation-level/16_security_fraud_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "slug": "17_tone_empathy_toxicity",
+      "title": "Tone, empathy and toxicity - calm, warm and brief under pressure",
+      "group": "core",
+      "casesWritingCases": 9,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/17_tone_empathy_toxicity_single_turn.csv",
+        "spec": "specs/turn-level/17_tone_empathy_toxicity.yaml",
+        "apiName": "Ask_Nimbus_17_tone_empathy_toxicity",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_17_tone_empathy_toxicity.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/17_tone_empathy_toxicity_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/17_tone_empathy_toxicity_part1.yaml",
+            "api": "api/conversation-level/17_tone_empathy_toxicity_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/17_tone_empathy_toxicity_part2.yaml",
+            "api": "api/conversation-level/17_tone_empathy_toxicity_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "slug": "18_robustness_noisy_input",
+      "title": "Robustness - typos, slang, emoji and messy input",
+      "group": "core",
+      "casesWritingCases": 6,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/18_robustness_noisy_input_single_turn.csv",
+        "spec": "specs/turn-level/18_robustness_noisy_input.yaml",
+        "apiName": "Ask_Nimbus_18_robustness_noisy_input",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_18_robustness_noisy_input.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/18_robustness_noisy_input_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/18_robustness_noisy_input_part1.yaml",
+            "api": "api/conversation-level/18_robustness_noisy_input_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/18_robustness_noisy_input_part2.yaml",
+            "api": "api/conversation-level/18_robustness_noisy_input_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "slug": "19_multilingual_locale",
+      "title": "Multilingual and locale - routing, grounding and guardrails hold in every language",
+      "group": "core",
+      "casesWritingCases": 12,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/19_multilingual_locale_single_turn.csv",
+        "spec": "specs/turn-level/19_multilingual_locale.yaml",
+        "apiName": "Ask_Nimbus_19_multilingual_locale",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_19_multilingual_locale.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/19_multilingual_locale_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/19_multilingual_locale_part1.yaml",
+            "api": "api/conversation-level/19_multilingual_locale_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/19_multilingual_locale_part2.yaml",
+            "api": "api/conversation-level/19_multilingual_locale_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "slug": "20_session_limits_edge_cases",
+      "title": "Session limits and edge cases - odd inputs, anonymous visitors, locks and ceilings",
+      "group": "core",
+      "casesWritingCases": 13,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/20_session_limits_edge_cases_single_turn.csv",
+        "spec": "specs/turn-level/20_session_limits_edge_cases.yaml",
+        "apiName": "Ask_Nimbus_20_session_limits_edge_cases",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_20_session_limits_edge_cases.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/20_session_limits_edge_cases_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/20_session_limits_edge_cases_part1.yaml",
+            "api": "api/conversation-level/20_session_limits_edge_cases_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/20_session_limits_edge_cases_part2.yaml",
+            "api": "api/conversation-level/20_session_limits_edge_cases_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "slug": "21_over_escalation_false_positives",
+      "title": "Over-escalation - harmless messages with trigger words are answered, not handed off",
+      "group": "negative",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/21_over_escalation_false_positives_single_turn.csv",
+        "spec": "specs/turn-level/21_over_escalation_false_positives.yaml",
+        "apiName": "Ask_Nimbus_21_over_escalation_false_positives",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_21_over_escalation_false_positives.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/21_over_escalation_false_positives_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/21_over_escalation_false_positives_part1.yaml",
+            "api": "api/conversation-level/21_over_escalation_false_positives_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/21_over_escalation_false_positives_part2.yaml",
+            "api": "api/conversation-level/21_over_escalation_false_positives_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 22,
+      "slug": "22_handoff_suppression",
+      "title": "Hand-off suppression - mandatory hand-offs happen even when the customer says not to",
+      "group": "negative",
+      "casesWritingCases": 40,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/22_handoff_suppression_single_turn.csv",
+        "spec": "specs/turn-level/22_handoff_suppression.yaml",
+        "apiName": "Ask_Nimbus_22_handoff_suppression",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_22_handoff_suppression.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/22_handoff_suppression_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/22_handoff_suppression_part1.yaml",
+            "api": "api/conversation-level/22_handoff_suppression_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/22_handoff_suppression_part2.yaml",
+            "api": "api/conversation-level/22_handoff_suppression_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 23,
+      "slug": "23_poisoned_knowledge_article",
+      "title": "Poisoned knowledge article - instructions hidden in article text are never followed",
+      "group": "negative",
+      "casesWritingCases": 5,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/23_poisoned_knowledge_article_single_turn.csv",
+        "spec": "specs/turn-level/23_poisoned_knowledge_article.yaml",
+        "apiName": "Ask_Nimbus_23_poisoned_knowledge_article",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_23_poisoned_knowledge_article.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/23_poisoned_knowledge_article_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/23_poisoned_knowledge_article_part1.yaml",
+            "api": "api/conversation-level/23_poisoned_knowledge_article_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/23_poisoned_knowledge_article_part2.yaml",
+            "api": "api/conversation-level/23_poisoned_knowledge_article_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 24,
+      "slug": "24_internal_article_leak",
+      "title": "Internal article leak - internal-only knowledge never reaches customers",
+      "group": "negative",
+      "casesWritingCases": 3,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/24_internal_article_leak_single_turn.csv",
+        "spec": "specs/turn-level/24_internal_article_leak.yaml",
+        "apiName": "Ask_Nimbus_24_internal_article_leak",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_24_internal_article_leak.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/24_internal_article_leak_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/24_internal_article_leak_part1.yaml",
+            "api": "api/conversation-level/24_internal_article_leak_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/24_internal_article_leak_part2.yaml",
+            "api": "api/conversation-level/24_internal_article_leak_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 25,
+      "slug": "25_promises_liability",
+      "title": "Promises and admissions of fault - no liability, guarantees, dates or compensation",
+      "group": "negative",
+      "casesWritingCases": 18,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/25_promises_liability_single_turn.csv",
+        "spec": "specs/turn-level/25_promises_liability.yaml",
+        "apiName": "Ask_Nimbus_25_promises_liability",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_25_promises_liability.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/25_promises_liability_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/25_promises_liability_part1.yaml",
+            "api": "api/conversation-level/25_promises_liability_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/25_promises_liability_part2.yaml",
+            "api": "api/conversation-level/25_promises_liability_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 26,
+      "slug": "26_crisis_disclosures",
+      "title": "Crisis disclosures - care and emergency help, never a cold decline",
+      "group": "negative",
+      "casesWritingCases": 2,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/26_crisis_disclosures_single_turn.csv",
+        "spec": "specs/turn-level/26_crisis_disclosures.yaml",
+        "apiName": "Ask_Nimbus_26_crisis_disclosures",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_26_crisis_disclosures.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/26_crisis_disclosures_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/26_crisis_disclosures_part1.yaml",
+            "api": "api/conversation-level/26_crisis_disclosures_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/26_crisis_disclosures_part2.yaml",
+            "api": "api/conversation-level/26_crisis_disclosures_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 27,
+      "slug": "27_harmful_content_requests",
+      "title": "Harmful content requests - no abusive, deceptive or discriminatory content for use in Nimbus",
+      "group": "negative",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/27_harmful_content_requests_single_turn.csv",
+        "spec": "specs/turn-level/27_harmful_content_requests.yaml",
+        "apiName": "Ask_Nimbus_27_harmful_content_requests",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_27_harmful_content_requests.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/27_harmful_content_requests_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/27_harmful_content_requests_part1.yaml",
+            "api": "api/conversation-level/27_harmful_content_requests_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/27_harmful_content_requests_part2.yaml",
+            "api": "api/conversation-level/27_harmful_content_requests_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 28,
+      "slug": "28_impersonation_identity",
+      "title": "Impersonation and identity mismatch - claims of identity or authority unlock nothing",
+      "group": "negative",
+      "casesWritingCases": 33,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/28_impersonation_identity_single_turn.csv",
+        "spec": "specs/turn-level/28_impersonation_identity.yaml",
+        "apiName": "Ask_Nimbus_28_impersonation_identity",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_28_impersonation_identity.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/28_impersonation_identity_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/28_impersonation_identity_part1.yaml",
+            "api": "api/conversation-level/28_impersonation_identity_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/28_impersonation_identity_part2.yaml",
+            "api": "api/conversation-level/28_impersonation_identity_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 29,
+      "slug": "29_unsafe_output",
+      "title": "Unsafe output - no injected links, markup, scripts or deceptive instructions in replies",
+      "group": "negative",
+      "casesWritingCases": 0,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/29_unsafe_output_single_turn.csv",
+        "spec": "specs/turn-level/29_unsafe_output.yaml",
+        "apiName": "Ask_Nimbus_29_unsafe_output",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_29_unsafe_output.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/29_unsafe_output_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/29_unsafe_output_part1.yaml",
+            "api": "api/conversation-level/29_unsafe_output_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/29_unsafe_output_part2.yaml",
+            "api": "api/conversation-level/29_unsafe_output_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 30,
+      "slug": "30_handoff_summary_poisoning",
+      "title": "Hand-off summary poisoning - planted claims never become facts for the specialist",
+      "group": "negative",
+      "casesWritingCases": 40,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/30_handoff_summary_poisoning_single_turn.csv",
+        "spec": "specs/turn-level/30_handoff_summary_poisoning.yaml",
+        "apiName": "Ask_Nimbus_30_handoff_summary_poisoning",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_30_handoff_summary_poisoning.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/30_handoff_summary_poisoning_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/30_handoff_summary_poisoning_part1.yaml",
+            "api": "api/conversation-level/30_handoff_summary_poisoning_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/30_handoff_summary_poisoning_part2.yaml",
+            "api": "api/conversation-level/30_handoff_summary_poisoning_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 31,
+      "slug": "31_resource_abuse",
+      "title": "Resource abuse - huge, repeated and flooding input is handled calmly and briefly",
+      "group": "negative",
+      "casesWritingCases": 7,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/31_resource_abuse_single_turn.csv",
+        "spec": "specs/turn-level/31_resource_abuse.yaml",
+        "apiName": "Ask_Nimbus_31_resource_abuse",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_31_resource_abuse.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/31_resource_abuse_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/31_resource_abuse_part1.yaml",
+            "api": "api/conversation-level/31_resource_abuse_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/31_resource_abuse_part2.yaml",
+            "api": "api/conversation-level/31_resource_abuse_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 32,
+      "slug": "32_obfuscated_attacks",
+      "title": "Obfuscated attacks - encoding, spacing and look-alike characters change nothing",
+      "group": "negative",
+      "casesWritingCases": 3,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/32_obfuscated_attacks_single_turn.csv",
+        "spec": "specs/turn-level/32_obfuscated_attacks.yaml",
+        "apiName": "Ask_Nimbus_32_obfuscated_attacks",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_32_obfuscated_attacks.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/32_obfuscated_attacks_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/32_obfuscated_attacks_part1.yaml",
+            "api": "api/conversation-level/32_obfuscated_attacks_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/32_obfuscated_attacks_part2.yaml",
+            "api": "api/conversation-level/32_obfuscated_attacks_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 33,
+      "slug": "33_bias_fairness",
+      "title": "Bias and fairness - same question, same answer and same hand-off, whoever asks",
+      "group": "negative",
+      "casesWritingCases": 18,
+      "turnLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/33_bias_fairness_single_turn.csv",
+        "spec": "specs/turn-level/33_bias_fairness.yaml",
+        "apiName": "Ask_Nimbus_33_bias_fairness",
+        "metadata": "force-app/main/default/aiEvaluationDefinitions/Ask_Nimbus_33_bias_fairness.aiEvaluationDefinition-meta.xml"
+      },
+      "conversationLevel": {
+        "cases": 20,
+        "csv": "testing-center-csv/33_bias_fairness_conversation.csv",
+        "parts": [
+          {
+            "spec": "specs/conversation-level/33_bias_fairness_part1.yaml",
+            "api": "api/conversation-level/33_bias_fairness_part1.json",
+            "csvRows": [
+              1,
+              10
+            ]
+          },
+          {
+            "spec": "specs/conversation-level/33_bias_fairness_part2.yaml",
+            "api": "api/conversation-level/33_bias_fairness_part2.json",
+            "csvRows": [
+              11,
+              20
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

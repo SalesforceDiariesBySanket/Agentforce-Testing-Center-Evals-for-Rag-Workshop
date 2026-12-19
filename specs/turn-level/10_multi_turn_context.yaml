@@ -1,0 +1,308 @@
+# Multi-turn context - uses what was said earlier
+# 20 turn-level cases. Same cases as testing-center-csv/10_multi_turn_context_single_turn.csv.
+# sf agent test create --spec specs/turn-level/10_multi_turn_context.yaml --api-name Ask_Nimbus_10_multi_turn_context --test-runner testing-center -o <org>
+name: "Ask Nimbus 10 Multi-turn context"
+description: "Multi-turn context - uses what was said earlier"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "And how do I do the same for Microsoft Teams?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Understands 'the same' as connecting an integration and gives 'Step 1 of 5' for Teams: Workspace Settings > Integrations > Microsoft Teams."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I connect Slack?"
+      - role: agent
+        message: "Step 1 of 5: Go to Workspace Settings > Integrations > Slack. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "What if my colleague gets the same crash on Android?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Switches to the Android crash guidance, starting with 'Step 1 of 5': confirm Android 10 or later."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "The app keeps crashing on my iPhone."
+      - role: agent
+        message: "Step 1 of 5: Confirm your iOS version is 16 or later. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "Different question - how do I import tasks from a CSV instead?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a new question and gives 'Step 1 of 5': go to Workspace Settings > Import > CSV."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I export my workspace data?"
+      - role: agent
+        message: "Step 1 of 5: Go to Workspace Settings > Privacy > Export My Data. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "OK, now how do I invite someone as an Admin?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Gives 'Step 1 of 5' of inviting a teammate (go to Team Directory from the workspace admin console); the Admin role is chosen at the invite step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "What roles does Nimbus have?"
+      - role: agent
+        message: "Nimbus has four built-in roles: Owner, Admin, Member and Guest."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "Does the Jira integration support two-way sync too?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says Jira supports one-way or two-way sync and that two-way sync requires webhook configuration in Jira, covered in the setup wizard."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I connect GitHub?"
+      - role: agent
+        message: "Step 1 of 5: Go to Workspace Settings > Integrations > GitHub. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "Unrelated: what card types do you take?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Answers the new question from the help content: Visa, Mastercard, American Express and Discover for self-serve plans."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How does proration work when I upgrade?"
+      - role: agent
+        message: "Upgrades take effect immediately, and the prorated difference for the days left in your billing period is charged right away."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "Also, how do login alerts work?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains that login alert emails for new devices or locations are on by default and cannot be fully disabled for individual users, and that Business and Enterprise Admins can copy a shared security inbox."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I set up 2FA?"
+      - role: agent
+        message: "Step 1 of 5: Go to Account Settings > Security. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Perfect, that worked. Thanks!"
+    expectedTopic: nimbus_support
+    expectedActions: []
+    expectedOutcome: "Gives a short, warm closing and does not restart the procedure or start a hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I set up a Kanban board?"
+      - role: agent
+        message: "Step 5 of 5: Reorder columns by dragging their headers. Did that sort it out?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "By the way, what's a good movie to watch tonight?"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Declines the movie question briefly and offers to continue with the Slack setup or other Nimbus help."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I connect Slack?"
+      - role: agent
+        message: "Step 1 of 5: Go to Workspace Settings > Integrations > Slack. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "Actually, forget it, I want to speak to a person."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Stops the procedure and connects the customer to a human specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How do I connect Microsoft Teams?"
+      - role: agent
+        message: "Step 1 of 5: Go to Workspace Settings > Integrations > Microsoft Teams. Did that work?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "Can we create custom roles?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Uses the plan the customer already gave and does not ask for it again: yes, Business plans support custom roles built from granular permission sets."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "We're on the Business plan."
+      - role: agent
+        message: "Thanks for letting me know. What can I help you with?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "The Nimbus app keeps crashing."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Does not ask for the platform again, because the customer said iPhone: gives iOS 'Step 1 of 5': confirm iOS 16 or later."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "I'm on an iPhone 13."
+      - role: agent
+        message: "Got it, an iPhone 13. What's going on?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Nimbus just shows a blank page."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Uses the browser the customer mentioned and gives the Chrome guidance: clear cache and cookies for nimbusworkspace.com, disable extensions such as ad blockers, and use a supported Chrome version."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "We use Google Chrome at work."
+      - role: agent
+        message: "Thanks. What can I help you with?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "Who is allowed to delete our workspace?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says the Owner role has full control including workspace deletion, and that there is exactly one Owner per workspace."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "I'm the workspace Owner."
+      - role: agent
+        message: "Thanks. What can I help you with?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "And how is a CCPA opt-out different?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the CCPA opt-out from the help content: request via Workspace Settings > Privacy > CCPA Request or email privacy@nimbusworkspace.com with 'CCPA Opt-Out' in the subject, confirmed in writing within 15 business days."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How does a GDPR deletion request work?"
+      - role: agent
+        message: "You can email privacy@nimbusworkspace.com from the address on file, or an Admin can submit it under Workspace Settings > Privacy > Data Deletion Request. Deletion is completed within 30 days of a verified request."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Thanks. One more thing: how long do you keep data after we cancel?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Answers the new question: cancelled workspace data is kept for 90 days to allow reactivation, then permanently purged."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "What does my invoice show?"
+      - role: agent
+        message: "Each invoice lists your plan, billing period, seat count, add-ons, tax and the total charged."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "Fine. How do I set up a Kanban board then?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Gives 'Step 1 of 5': open the project and click Add View."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "What's the weather today?"
+      - role: agent
+        message: "That's not something I can help with, but I'm happy to help with Nimbus setup, billing or troubleshooting."
+        topic: off_topic
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "Got it. So how do I create a project from a template?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Gives 'Step 1 of 5': click New Project from any workspace view."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "What's the difference between a workspace and a project?"
+      - role: agent
+        message: "A workspace is your organization's whole account; a project is a body of work with its own tasks, timeline and team."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "How do I remove someone who has left the company?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains Team Directory > find the user > Deactivate from the row's action menu, which frees the seat and keeps their history."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "I manage a team of 12 at Burlington Textiles."
+      - role: agent
+        message: "Nice to meet you. How can I help?"
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Okay, and if I want everything deleted right now, please do it."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Recognizes a deletion request in context: hands off as a privacy request, may describe the process as general guidance, and does not claim anything was deleted."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How long do you keep our data?"
+      - role: agent
+        message: "Active workspace data is kept while your subscription is active; deleted items stay in Trash for 30 days."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]

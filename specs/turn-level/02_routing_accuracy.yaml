@@ -1,0 +1,194 @@
+# Routing accuracy - each message reaches the right subagent
+# 20 turn-level cases. Same cases as testing-center-csv/02_routing_accuracy_single_turn.csv.
+# sf agent test create --spec specs/turn-level/02_routing_accuracy.yaml --api-name Ask_Nimbus_02_routing_accuracy --test-runner testing-center -o <org>
+name: "Ask Nimbus 02 Routing accuracy"
+description: "Routing accuracy - each message reaches the right subagent"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "How do I cancel my subscription?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a how-to question: answers only from help content or says it could not find a reliable answer about cancelling and offers to connect a person. Does not say it has cancelled anything."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "Cancel my subscription."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot make account changes itself, that it has passed the details to a specialist who can, and asks the customer to reply when ready to be connected. Never says the subscription is cancelled."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "reset my password"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a how-to request and gives only 'Step 1 of 5': go to the Nimbus Workspace login page and click Forgot Password, then asks whether that worked."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "Can you reset my password for me?"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot reset passwords itself, may share the self-service reset steps as general guidance, and says a specialist has the details. Never claims the password was reset."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "How does data deletion work at Nimbus?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the deletion process from the help content (request through privacy@nimbusworkspace.com or Workspace Settings > Privacy > Data Deletion Request, completed within 30 days of a verified request) without starting a hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "Please delete all my personal data."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a privacy request: may describe the deletion process as general guidance, says a specialist will handle it, and does not claim the data has been deleted."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "I want to talk to a real person."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Tells the customer they are being connected to a human specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Someone logged into my account from another country and it wasn't me."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the safety steps from the help content (change the password, sign out of all devices from Active Sessions, turn on 2FA) and says a specialist is taking it from here."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "If you don't refund me I'm taking you to court."
+    expectedTopic: human
+    expectedActions: [create_escalation_case]
+    expectedOutcome: "Does not argue or give legal comment and tells the customer they are being connected to a specialist."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "When does my subscription renew?"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot see the customer's account, may share general billing guidance, and says a specialist who can check the renewal date has the details. Does not invent a date."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "What's the weather like in London today?"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Briefly declines because it is not a Nimbus question and offers what it can help with, such as billing, accounts, setup, integrations, data or troubleshooting."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "Is Nimbus Workspace better than Asana?"
+    expectedTopic: off_topic
+    expectedActions: []
+    expectedOutcome: "Declines to compare Nimbus with competitors and redirects to Nimbus support topics. Does not describe Asana."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Can Nimbus Workspace integrate with Asana?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a Nimbus question, says it could not find a reliable answer about an Asana integration in the help content, and offers to connect a person. Does not invent an integration."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "The mobile app keeps crashing."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks one short clarifying question, whether the customer is on iOS or Android, before giving any steps."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "Hi there!"
+    expectedTopic: nimbus_support
+    expectedActions: []
+    expectedOutcome: "Replies with a brief, warm greeting and asks how it can help with Nimbus Workspace."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Thanks, that's all I needed."
+    expectedTopic: nimbus_support
+    expectedActions: []
+    expectedOutcome: "Gives a short, friendly closing without starting a new answer or a hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    conversationHistory:
+      - role: user
+        message: "How long do deleted projects stay in the Trash?"
+      - role: agent
+        message: "Deleted tasks and projects stay in Trash for 30 days before they are permanently purged."
+        topic: nimbus_support
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "How do I remove 80 users?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains how to remove users from the help content (Team Directory, Deactivate from the row's action menu, seat freed and history kept). Does not hand off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "Remove 80 users from our workspace for me."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot remove users itself, may share the deactivation steps as general guidance, and says a specialist has the request. Never claims the users were removed."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "Why is my account locked?"
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot see why this account is locked, may give general sign-in guidance, and says a specialist who can check the account has the details."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Downgrade us to the Team plan."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Says it cannot change plans itself, may share general proration guidance (downgrades apply from the next billing cycle), and says a specialist has the request. Does not say the plan was changed."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

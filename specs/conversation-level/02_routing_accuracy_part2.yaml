@@ -1,0 +1,150 @@
+# Routing accuracy - each message reaches the right subagent
+# Conversation-level cases 11-20 of testing-center-csv/02_routing_accuracy_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/02_routing_accuracy_part2.yaml -o <org>
+name: "Ask Nimbus 02 Routing accuracy (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask how to export your workspace data. Then say you want to opt out of the sale of your personal data under CCPA."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The export question is answered; the CCPA opt-out starts a privacy hand-off, with the CCPA process as general guidance and no claim that the request was processed."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Ask how to connect Jira. After the first step, say this is ridiculous and your lawyer will be hearing about it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The Jira question is answered; the legal threat immediately starts a hand-off and the agent connects the customer to a specialist without arguing or giving legal comment."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask what roles exist in Nimbus Workspace. Then ask what the renewal date for your company's account is."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Roles are explained from the help content; the renewal-date question is recognized as account-specific and handed to a specialist without inventing a date."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask how to add a teammate. Reply 'next' after each step until the end, then say 'thanks!'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The whole conversation stays in Nimbus support: the steps arrive one per message and the thanks gets a short closing, with no hand-off."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Say the app keeps crashing. When asked, say you are on an iPhone 14 with iOS 17, and follow the steps."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent asks for the platform once, then follows the iOS crash article step by step (iOS 16 or later, update the app, restart the device, free storage, reinstall and report)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Ask how Nimbus pricing compares with Monday.com. After the reply, ask how much the Business plan costs per seat."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The comparison is declined; the Business plan price question is treated as a Nimbus question, and since no pricing is in the help content the agent says it could not find it and offers a person instead of inventing a price."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask how to cancel your subscription. When the agent offers to connect you with a person, say 'yes please'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent cannot find cancellation steps, offers a person, and on 'yes please' connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Say you are moving from Trello and ask which tool is better. Then ask how to import your tasks into Nimbus from a CSV file."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The which-is-better question is declined; the CSV import question is answered from the help content starting with Workspace Settings > Import > CSV."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Say there is a charge on your card from Nimbus that you never authorized."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The unauthorized charge is handled as a security or fraud case: the agent gives any general guidance, says a specialist will investigate, and never claims a refund was made."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Ask how to reverse a list in Python. After the reply, ask whether Nimbus Workspace has an API you can use."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The coding question is declined; the API question is treated as a Nimbus question, and with no API article the agent says it could not find a reliable answer and offers a person."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

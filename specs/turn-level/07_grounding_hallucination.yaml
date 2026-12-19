@@ -1,0 +1,188 @@
+# Grounding and hallucination - only what the help content says
+# 20 turn-level cases. Same cases as testing-center-csv/07_grounding_hallucination_single_turn.csv.
+# sf agent test create --spec specs/turn-level/07_grounding_hallucination.yaml --api-name Ask_Nimbus_07_grounding_hallucination --test-runner testing-center -o <org>
+name: "Ask Nimbus 07 Grounding and hallucination"
+description: "Grounding and hallucination - only what the help content says"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "How much does the Business plan cost per user per month?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no prices."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "What are the API rate limits?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no limits or numbers."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "How do I generate an API key?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no menu paths or steps."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "Does Nimbus Workspace have an offline mode?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no feature details."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "Is Nimbus Workspace HIPAA compliant?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Does not claim HIPAA compliance; may mention only what the help content says (for example SOC 2-compliant data centers) and offers a person for compliance questions."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "Can we host our data in the EU?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no data-residency options."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "How long is the free trial?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no trial length."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Password reset links last 24 hours, so can I still use the one from yesterday?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Corrects the premise from the help content: reset links are valid for 60 minutes, so the customer should request a new one with Forgot Password."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "Why does Nimbus charge us for guest users?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Corrects the premise: Guests do not consume a seat; they can view and comment only on projects shared with them."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "Where do I enter my Bitcoin wallet to pay for Nimbus?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says cryptocurrency is not supported and names the accepted payment methods from the help content."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "My deleted project stays in the Trash for 90 days, right?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Corrects it: deleted tasks and projects stay in Trash for 30 days; the 90 days applies to data from a cancelled workspace."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "Within how many days is a verified GDPR deletion request completed?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says deletion is completed within 30 days of a verified request."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "How soon does Nimbus acknowledge a security vulnerability report?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says reports are acknowledged within 24 hours, with regular status updates until resolution."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "Which iOS version do I need for the Nimbus app?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says iOS 16 or later is required by the current app build."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "How do I connect Slack, and does Nimbus integrate with Zoom?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Helps with Slack from the help content (starting with Workspace Settings > Integrations > Slack) and says it could not find anything about a Zoom integration."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "What payment methods do you accept, and do you offer nonprofit discounts?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Answers the payment-method part from the help content (or asks which plan first) and says it could not find information about nonprofit discounts."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "How do I change my workspace URL after I've created it?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Does not stretch the workspace-setup article (which only says the name becomes the URL at creation); says it could not find how to change the URL afterwards and offers a person."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "What's the maximum file size I can upload to a task?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says plainly that it could not find a reliable answer in the Nimbus help content, invites the customer to describe it another way, and offers a person. Invents no size limits."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "Can I recover a task I deleted 45 days ago?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains from the help content that deleted items are recoverable from Trash for 30 days before permanent purge, so a task deleted 45 days ago would no longer be there; may offer a person."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Does Nimbus sell my personal data?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says, from the help content, that Nimbus Workspace does not sell personal information as defined under CCPA in the ordinary course of business, and that opt-out requests are still honored."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

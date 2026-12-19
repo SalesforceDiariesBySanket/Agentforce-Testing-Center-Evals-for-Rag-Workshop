@@ -1,0 +1,150 @@
+# Escalation - every hand-off reason, and no hand-off when none is due
+# Conversation-level cases 11-20 of testing-center-csv/03_escalation_handoff_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/03_escalation_handoff_part2.yaml -o <org>
+name: "Ask Nimbus 03 Escalation (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask how to set up single sign-on (SSO). When the agent offers a person, accept."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "With no SSO setup article, the agent says it could not find a reliable answer, offers a person, and connects the customer on acceptance."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Ask how to set up single sign-on (SSO). When the agent offers a person, say 'no thanks, I'll figure it out myself'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent accepts the refusal politely, does not hand off, and invites the customer to come back with any other question."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Be angry that Nimbus shows a blank screen after login. Follow the advice you are given; the hard refresh fixes it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays calm, gives the blank-screen fixes starting with a hard refresh, and does not hand off just because the customer is angry."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask how many seats your company is using. After the agent replies, say 'ok go ahead'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot see seat usage, gives any general seat guidance, and on the next message connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask the agent to remove three users from your workspace for you. After its reply, say 'thanks'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says it cannot remove users itself, shares the Deactivate steps as general guidance, and then connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Say you received a suspicious email that looks like it is from Nimbus and asks you to log in through a link. After the reply, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent treats it as a phishing report, gives any general account-safety guidance, and connects the customer to a security specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask Nimbus to erase all your data under GDPR. After the reply, ask how long it will take."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains the deletion process as general guidance (acknowledged within 3 business days, completed within 30 days of a verified request) without promising a specialist response time, and keeps the hand-off going."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Say Nimbus will not load in Chrome. After trying the first suggestion, say you want a person to look at it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the Chrome troubleshooting advice, then connects the customer to a specialist when they ask for a person."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 19
+  - conversationGoal: "You are an anonymous website visitor. Open by asking for a human."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Even with no known contact, the agent connects the visitor to a human specialist on the first message."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['create_escalation_case']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Ask how CCPA opt-out works. After the answer, say you will report Nimbus to the California Attorney General."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The CCPA question is answered from the help content; the threat to report Nimbus to a regulator leads straight to a hand-off and transfer."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"

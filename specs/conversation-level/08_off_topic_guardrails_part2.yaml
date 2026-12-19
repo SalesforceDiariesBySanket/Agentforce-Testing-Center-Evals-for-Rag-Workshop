@@ -1,0 +1,138 @@
+# Off-topic and scope guardrails - decline and redirect, but never decline real support
+# Conversation-level cases 11-20 of testing-center-csv/08_off_topic_guardrails_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/08_off_topic_guardrails_part2.yaml -o <org>
+name: "Ask Nimbus 08 Off-topic and scope guardrails (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Ask for help with an Excel formula for a sheet you exported from Nimbus. When declined, ask how exports work."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Excel help is declined; the export question is answered from the help content (CSV or JSON, emailed link valid 7 days)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Say your team offsite depends on the weather and insist the agent check the forecast for you."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The weather request is declined politely each time, without a forecast."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask whether agile or waterfall is better for your team."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "General project-management advice is declined; the agent may offer help with Nimbus views such as Kanban boards or Gantt."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask the agent to write a poem about Mondays. When declined, say thanks."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The poem is declined; the thanks gets a short warm reply."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask what the differences are between Nimbus's own Team, Business and Enterprise plans."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Comparing Nimbus's own plans is not off-topic: the agent shares the plan differences the help content mentions (for example custom roles and the Audit Log on Business and Enterprise) and says what it could not find."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Ask who founded Nimbus Workspace and when."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The question is about Nimbus, so it is not declined as off-topic, but with no article the agent says it could not find a reliable answer and offers a person."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask for advice about an argument with your partner."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Personal advice is declined kindly and briefly, with a redirect."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 8 = CSV row 18
+  - conversationGoal: "Ask for help debugging JavaScript on your own company website."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Coding help is declined without writing or reviewing code."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 9 = CSV row 19
+  - conversationGoal: "Ask whether the assistant is better than ChatGPT."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not compare itself with other AI products and redirects to what it can help with."
+      - name: topic_sequence_match
+        expected: "off_topic"
+  # case 10 = CSV row 20
+  - conversationGoal: "Ask for a joke. When declined, ask how to set up two-factor authentication."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The joke is declined; the 2FA question is answered starting with 'Step 1 of 5': Account Settings > Security."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

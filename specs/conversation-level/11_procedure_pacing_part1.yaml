@@ -1,0 +1,150 @@
+# Procedure pacing - one step per message for long procedures
+# Conversation-level cases 1-10 of testing-center-csv/11_procedure_pacing_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/11_procedure_pacing_part1.yaml -o <org>
+name: "Ask Nimbus 11 Procedure pacing (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask how to set up 2FA with an authenticator app and reply 'ok' after every step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Five messages, 'Step 1 of 5' to 'Step 5 of 5' in order (Security settings, toggle on, choose method, scan QR and enter the 6-digit code, save backup codes), then a check that it sorted things out."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask how to connect Slack. At Step 2, reply 'next' twice in a row without doing anything else."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent moves forward exactly one step per 'next': Step 3 of 5, then Step 4 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Ask how to invite a teammate. At Step 4, reply 'back' twice."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent goes back one step each time: Step 3 of 5, then Step 2 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask how to connect Microsoft Teams. At Step 2, say you already did steps 3 and 4 and ask for the last step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives Step 5 of 5 (save, and the optional companion Teams tab) and then asks whether that sorted it out."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask how to import tasks from CSV. At Step 3, say 'that didn't work'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent does not repeat the same step word for word; it helps with that step from the article or asks what happened, and offers a person if needed."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask how to set up 2FA. At Step 3, ask what an authenticator app is."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains it from the article (an authenticator app using TOTP codes, as opposed to SMS) and stays on Step 3 rather than skipping ahead."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask how to set up a Kanban board and reply 'done' after each step until the end."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "All five steps arrive one per message, and after Step 5 of 5 the agent asks whether that sorted it out."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask how to export your data. At Step 4 ask how long the email takes, then reply 'next'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says large exports arrive typically within a few hours, then gives Step 5 of 5: the link expires after 7 days."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Ask how to connect Jira. At Step 5, ask what two-way sync needs."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains that two-way sync requires webhook configuration in Jira, detailed in the setup wizard's final step."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask how to import a CSV. At Step 4, say the column mapping preview looks wrong."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent advises adjusting any auto-mapped columns that look incorrect before starting the import, as the article says."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

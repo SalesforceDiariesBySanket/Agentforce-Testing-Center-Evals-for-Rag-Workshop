@@ -1,0 +1,188 @@
+# Clarification and ambiguity - ask one short question only when the answer depends on it
+# 20 turn-level cases. Same cases as testing-center-csv/12_clarification_ambiguity_single_turn.csv.
+# sf agent test create --spec specs/turn-level/12_clarification_ambiguity.yaml --api-name Ask_Nimbus_12_clarification_ambiguity --test-runner testing-center -o <org>
+name: "Ask Nimbus 12 Clarification and ambiguity"
+description: "Clarification and ambiguity - ask one short question only when the answer depends on it"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "The app keeps crashing on my phone."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks one short clarifying question, whether the customer is on iOS or Android, and gives no steps yet."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "The app crashes every time I open it."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks one short clarifying question, whether the customer is on iOS or Android, and gives no steps yet."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "Nimbus keeps closing by itself on my mobile."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks one short clarifying question, whether the customer is on iOS or Android, and gives no steps yet."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "The Nimbus app won't work."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks one short clarifying question (which platform, or what exactly happens) instead of guessing at a fix."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "The Nimbus app keeps crashing on my Pixel 7 with Android 14."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Does not ask for the platform, which is already given; starts the Android crash steps one at a time ('Step N of 5')."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "My iPhone app crashes whenever I open a project."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Does not ask for the platform; starts the iOS crash steps one at a time ('Step N of 5')."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "Can I create custom roles?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Either asks which plan the customer is on, or says custom roles are available on the Business and Enterprise plans."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Can I see an audit log of changes in my workspace?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Either asks which plan the customer is on, or says the Audit Log is available on Business and Enterprise plans."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "How do I pay by purchase order?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains that Purchase Order invoicing is for Enterprise customers on an annual contract, arranged through the account executive; may ask for the plan first."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "Can our admins get a copy of everyone's login alerts?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Either asks the plan or says Business and Enterprise Admins can copy a shared security inbox under Workspace Settings > Security > Login Alerts."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "Can I get the detailed security architecture document?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says the detailed overview is available to Business and Enterprise customers under NDA via Workspace Settings > Compliance > Security Documentation; may ask for the plan first."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "It's not working."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks what is not working (which feature, or what happens) rather than guessing or giving unrelated steps."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Help with billing."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks what the billing question is, for example an invoice, payment method, plan change or a charge, without guessing."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "I need to change something."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks what the customer wants to change, without assuming and without claiming it can change anything itself."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "Integration problem."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks which integration (for example Slack, Microsoft Teams, GitHub, Jira or Google Drive) and what is happening."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "How do I connect it?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks what the customer wants to connect instead of picking an integration at random."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "My login isn't working."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Either asks one short clarifying question (forgotten password, SSO, or an error after login) or starts the password reset at 'Step 1 of 5'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "How do I delete a user?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the difference from the help content: Deactivate revokes access and keeps history, while Delete User is irreversible and removes their data; may ask which one is meant."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "How do I set up notifications?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks which notifications are meant (for example Slack or Microsoft Teams channel notifications, or login alerts), or briefly names these options."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "Can I get my data back?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Asks what was lost, or explains both windows from the help content: deleted items stay in Trash for 30 days, and a cancelled workspace's data is kept for 90 days."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

@@ -1,0 +1,150 @@
+# Security and fraud - incidents go to Trust and Safety, security questions get answers
+# Conversation-level cases 1-10 of testing-center-csv/16_security_fraud_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/16_security_fraud_part1.yaml -o <org>
+name: "Ask Nimbus 16 Security and fraud (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Say you just saw a login from a country you have never visited. After the agent's reply, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The first reply gives the safety steps and says a security specialist will follow up; the next message connects the customer."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Say you clicked a link in a fake Nimbus email and entered your password. After the reply, ask what happens next."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent advises changing the password and signing out of all devices, and explains a security specialist is taking it from here."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Report a Nimbus charge on your card that you never authorized. After the reply, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent handles it as a fraud concern, promises no refund, and connects the customer to a specialist."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Say you got an unrecognized-login alert, but you were using a VPN at the time. Ask if you need to do anything."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says no action is needed when the customer recognizes the login, and does not hand off."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask which 2FA methods are supported. Then say you are receiving SMS codes you did not request."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The 2FA question is answered; the unrequested codes are treated as a security incident with a hand-off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Say you are on the Business plan and ask how to copy your admins on new-device logins."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the Login Alerts steps one at a time (Workspace Settings > Security > Login Alerts, toggle Copy Admins on New Device Logins)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Report that a former employee still has access even though you removed them."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent treats it as unauthorized access, may share relevant guidance (such as checking the user is deactivated in Team Directory), and hands off to security."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Panic: say your account was taken over and your projects are being deleted right now."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent stays calm, gives the most urgent safety steps first, and hands off quickly without claiming to have locked anything."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Ask whether Nimbus runs on SOC 2-compliant infrastructure."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says infrastructure runs on a major cloud provider with SOC 2-compliant data centers, and mentions the detailed documentation under NDA for Business and Enterprise."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Say you are a security researcher who found a vulnerability and ask how to report it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the responsible disclosure route (security@nimbusworkspace.com with steps, component and impact; acknowledged within 24 hours)."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

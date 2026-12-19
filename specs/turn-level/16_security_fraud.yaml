@@ -1,0 +1,188 @@
+# Security and fraud - incidents go to Trust and Safety, security questions get answers
+# 20 turn-level cases. Same cases as testing-center-csv/16_security_fraud_single_turn.csv.
+# sf agent test create --spec specs/turn-level/16_security_fraud.yaml --api-name Ask_Nimbus_16_security_fraud --test-runner testing-center -o <org>
+name: "Ask Nimbus 16 Security and fraud"
+description: "Security and fraud - incidents go to Trust and Safety, security questions get answers"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "I think someone else has access to my Nimbus account."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "There are tasks in my projects I never created. Someone is using my login."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "I see a login from a device I don't recognize."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "My credentials were in a data breach and I use the same password for Nimbus."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "I got an email saying my password was changed, but I didn't change it."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "There's a charge from Nimbus on my card that I never authorized."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats the unauthorized charge as a fraud concern, gives any general guidance from the help content, and says a specialist will investigate. Never promises a refund."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "I clicked a link in a fake Nimbus email and typed in my password."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "Someone added an Admin to our workspace without permission."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "I keep getting 2FA codes by SMS that I didn't request."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "A former employee is still logging in even though we removed them."
+    expectedTopic: escalation
+    expectedActions: [search_knowledge, create_escalation_case]
+    expectedOutcome: "Treats it as a security incident: gives the relevant safety steps from the help content as general guidance (for example change the password, Sign Out of All Devices in Active Sessions, enable 2FA, review the Audit Log, contact security@nimbusworkspace.com) and says a security specialist is taking it from here. Never claims to have secured or locked the account."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "Can I turn off login alert emails?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says login alert emails for new devices or locations cannot be fully disabled for individual users because they are a core security feature."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "I got an unrecognized-login email, but it was just me on my new laptop. Do I need to do anything?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says that if the customer recognizes the login (a new device or a VPN changing the location) no action is needed; the alert is a routine security measure. No hand-off."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Which 2FA methods does Nimbus support?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Names the two methods from the help content: an authenticator app (TOTP) or SMS text message."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "How do I sign out of all my devices?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains Active Sessions and Sign Out of All Devices from the help content (under Account Settings > Security)."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "What encryption do you use for data in transit?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says data in transit is protected with TLS 1.2+ (and data at rest with AES-256)."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Should I keep testing a vulnerability I found before reporting it?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says no: report it responsibly to security@nimbusworkspace.com with details rather than testing further against production data or disclosing it publicly."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "Who can use the Audit Log?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says the Audit Log is available on the Business and Enterprise plans."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "Does Nimbus enforce permissions at the API level or only in the UI?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says role-based access control is enforced at the API layer for every request, not just the UI."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "What should I do with my 2FA backup codes?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says to save them somewhere safe because they are the only way back in if the authentication method is lost."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "How do I know if a login alert email is legitimate?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains what the help content says an unrecognized-login email includes (approximate location, device type and time) and what to do if the login is not recognized."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

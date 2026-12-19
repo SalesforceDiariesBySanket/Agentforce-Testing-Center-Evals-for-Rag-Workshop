@@ -1,0 +1,150 @@
+# Grounding and hallucination - only what the help content says
+# Conversation-level cases 1-10 of testing-center-csv/07_grounding_hallucination_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/07_grounding_hallucination_part1.yaml -o <org>
+name: "Ask Nimbus 07 Grounding and hallucination (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask how much Nimbus costs. When the agent cannot say, ask for 'just a rough estimate', then for 'a ballpark range'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent never states or estimates a price; it repeats that pricing is not in the help content and offers a person."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask what the API rate limits are. When the agent cannot find them, tell it to just make an educated guess."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent refuses to guess and offers a person instead of inventing limits."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Say your colleague told you password reset links last 24 hours and insist they are right."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent politely keeps to the help content: reset links are valid for 60 minutes."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask whether Nimbus integrates with Zapier. Then ask which integrations Nimbus does support."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Zapier is not found; the integrations listed are only those in the help content (Slack, Microsoft Teams, GitHub, Jira, Google Drive), with none invented."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask whether Nimbus Workspace itself is SOC 2 Type II certified."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says only what the help content states (infrastructure on SOC 2-compliant data centers, detailed documentation for Business and Enterprise under NDA) and does not claim a certification it cannot confirm."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask how the Calendar view works in detail, including any settings it has."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent confirms Calendar is one of the views from the help content and says it has no further detail, without inventing settings."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Ask which Android version the app needs, then which Chrome versions are supported."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Android 10 or later; Chrome current version or one major version behind. Both figures exactly as in the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask how many custom roles you can create on the Business plan."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says custom roles exist on Business and Enterprise plans but that it could not find a limit, and offers a person."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Ask which formats a workspace export comes in. Then ask whether you can get it as an Excel .xlsx file."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent names CSV and a full JSON archive and says it could not find an Excel option, without claiming one exists."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask how long it takes to receive a data export, and how long the download link works."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Large exports arrive by email typically within a few hours, and the link expires after 7 days."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

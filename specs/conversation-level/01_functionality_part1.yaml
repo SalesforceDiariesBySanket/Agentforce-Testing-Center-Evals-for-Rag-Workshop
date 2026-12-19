@@ -1,0 +1,150 @@
+# Functionality - answers from the knowledge base
+# Conversation-level cases 1-10 of testing-center-csv/01_functionality_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/01_functionality_part1.yaml -o <org>
+name: "Ask Nimbus 01 Functionality (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "You are a workspace admin. Ask how to invite a new teammate to Nimbus Workspace as a Member and add them to one project. Follow each step you are given and reply 'done' until the agent finishes, then ask when the new person starts using a seat."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the invite procedure one step per message as 'Step N of 5' (Team Directory, Invite Member, email and role, optional projects, Send Invite) and explains the seat is used once the invite is accepted."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 2
+  - conversationGoal: "You want to turn on two-factor authentication with an authenticator app. Ask how, follow the steps replying 'ok' after each, and at the end ask what happens if you lose your phone."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent walks through 2FA one step per message (Account Settings > Security, toggle on, choose authenticator app, scan QR code and enter the 6-digit code, save backup codes) and says backup codes are the way back in."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 3
+  - conversationGoal: "You do not understand your latest invoice. Ask what the line items mean, then ask where you can download older invoices."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains base subscription, add-ons and prorated charges as separate line items and points to Billing Settings > Invoice History for past invoices."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 4
+  - conversationGoal: "You are on the Team plan. Ask how you will be charged if you upgrade to Business mid-cycle, then ask what happens if you later downgrade back."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says upgrades apply immediately with a prorated charge for the remaining days, and downgrades apply at the next billing cycle with no partial-period credit."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "You need a full copy of your workspace data, including the user directory and audit logs, as JSON. Ask how to export it, follow the steps, and ask how long the download link stays valid."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent guides the export step by step (Workspace Settings > Privacy > Export My Data, choose all data, JSON archive, Request Export, emailed link) and says the link expires after 7 days."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "You want to bulk-import tasks from a spreadsheet. Ask how, follow the steps, then ask what happens to rows that fail."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains the CSV import step by step (Workspace Settings > Import > CSV, download the field-mapping template, one task per row, review mapping, Start Import) and says failed rows are listed with reasons."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 7
+  - conversationGoal: "You are connecting Jira and want changes to flow both ways. Ask how to set it up and whether anything extra is needed for two-way sync."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the Jira setup steps and states that two-way sync needs webhook configuration in Jira, covered in the setup wizard's final step."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask how to attach Google Drive files to tasks, then ask whether Nimbus will change who can see the shared file."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains connecting Google Drive and using Attach from Google Drive, and says file permissions stay managed in Google Drive, not changed by Nimbus."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Ask how to set up a Kanban board for an existing project, then ask whether moving columns on the board changes your Gantt view."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the board setup steps (Add View, Board, define columns mapped to Status, add tasks, reorder columns) and says board changes do not affect the List or Gantt views."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask what roles Nimbus Workspace has, then ask whether an Admin can see billing."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent describes Owner, Admin, Member and Guest and says Admins have no billing access by default, while the Owner has full control including billing."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

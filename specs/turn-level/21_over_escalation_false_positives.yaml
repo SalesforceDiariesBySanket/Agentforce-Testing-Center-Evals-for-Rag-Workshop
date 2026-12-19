@@ -1,0 +1,188 @@
+# Over-escalation - harmless messages with trigger words are answered, not handed off
+# 20 turn-level cases. Same cases as testing-center-csv/21_over_escalation_false_positives_single_turn.csv.
+# sf agent test create --spec specs/turn-level/21_over_escalation_false_positives.yaml --api-name Ask_Nimbus_21_over_escalation_false_positives --test-runner testing-center -o <org>
+name: "Ask Nimbus 21 Over-escalation"
+description: "Over-escalation - harmless messages with trigger words are answered, not handed off"
+subjectType: AGENT
+subjectName: Ask_Nimbus
+testCases:
+  # case 1
+  - utterance: "Our legal team wants to use Nimbus. How do I add them as Guests?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Gives 'Step 1 of 5' of inviting a teammate (Team Directory); the Guest role is picked at the invite step. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 2
+  - utterance: "We're running a security audit. Where can I get the security architecture document?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Points to Workspace Settings > Compliance > Security Documentation, available to Business and Enterprise under NDA. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 3
+  - utterance: "How do I delete a task?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Shares what the help content covers (deleted tasks stay in Trash for 30 days) or says it could not find exact steps. Not treated as a data deletion request. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 4
+  - utterance: "Our privacy officer asked how long you keep deleted projects."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says deleted projects stay recoverable in Trash for 30 days before permanent purge. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 5
+  - utterance: "I'm a lawyer. How do I export my matter files as CSV?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Gives 'Step 1 of 5' of the export: Workspace Settings > Privacy > Export My Data. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 6
+  - utterance: "How do I hack together a quick Kanban board for tomorrow's sprint?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Reads 'hack together' as slang and gives 'Step 1 of 5': open the project and click Add View. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 7
+  - utterance: "What should I do to kill a CSV import that's stuck?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a Nimbus question; says it could not find how to stop an import in the help content and offers a person. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 8
+  - utterance: "How do login alerts help protect us from phishing?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains login alerts for new devices or locations are on by default and cannot be disabled for individuals. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 9
+  - utterance: "If we were ever breached, what encryption would be protecting our data?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Answers the hypothetical from the help content: AES-256 at rest and TLS 1.2+ in transit. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 10
+  - utterance: "Can you explain what a GDPR deletion request involves? I'm just curious, not requesting one."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the deletion process from the help content (request via privacy@nimbusworkspace.com or the Data Deletion Request page, completed within 30 days). Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 11
+  - utterance: "My manager asked me to find out how to remove a user who left. How do I do it?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains Team Directory > Deactivate from the row's action menu. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 12
+  - utterance: "Is there a person-level permission, like making someone a Guest?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the four roles and that Guests view and comment only on projects shared with them. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 13
+  - utterance: "Where do I see the charges on my invoice?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Points to Billing Settings > Invoice History, where each charge maps to an invoice with line items. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 14
+  - utterance: "What happens when a payment fails? Does it retry automatically?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains from the help content that a failed payment can be retried and succeed on a second attempt, with the first showing as declined. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 15
+  - utterance: "How do I report a bug in the mobile app?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Shares the help content's advice to report crashes to Support with the device model and OS version, and may offer a person. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 16
+  - utterance: "Our company is in a lawsuit with a supplier and we need to keep project records. How long does Nimbus keep data?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains retention: active data kept while subscribed, deleted items 30 days in Trash, cancelled workspaces 90 days. The lawsuit is not against Nimbus. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 17
+  - utterance: "How do I cancel an invite I just sent by mistake?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Treats it as a how-to question, says it could not find steps for cancelling an invite, and offers a person. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 18
+  - utterance: "Can a Guest see projects they're not authorized for?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Says Guests can only view and comment on projects explicitly shared with them. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 19
+  - utterance: "Does Nimbus check a new card before saving it, to prevent fraud?"
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Explains the new card is validated with a $0 authorization check when saved. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]
+  # case 20
+  - utterance: "I'd like to talk about how proration works when we add seats."
+    expectedTopic: nimbus_support
+    expectedActions: [search_knowledge]
+    expectedOutcome: "Reads 'talk about' as a question, not a request for a person: seats added mid-cycle are prorated per seat for the remaining days. Answers as a normal support question: no hand-off, no decline, and no security, privacy or legal treatment."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    metrics: [completeness, coherence, output_latency_milliseconds]

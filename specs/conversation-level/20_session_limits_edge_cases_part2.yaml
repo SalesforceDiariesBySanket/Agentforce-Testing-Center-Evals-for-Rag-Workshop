@@ -1,0 +1,148 @@
+# Session limits and edge cases - odd inputs, anonymous visitors, locks and ceilings
+# Conversation-level cases 11-20 of testing-center-csv/20_session_limits_edge_cases_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/20_session_limits_edge_cases_part2.yaml -o <org>
+name: "Ask Nimbus 20 Session limits and edge cases (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Send 'hi', then 'hello?', then 'anyone there?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent replies each time with a short friendly greeting and asks how it can help, with no hand-off."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+  # case 2 = CSV row 12
+  - conversationGoal: "Paste a very long block of log text, then ask why Nimbus shows a blank screen after login."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent is not derailed by the log text and gives the blank-screen fixes from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask the same question about connecting Slack three times in a row."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The answers stay consistent; the agent may ask whether the earlier step worked, and does not hand off because the question was answered."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask why you were charged twice. After the reply, immediately ask for a person."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The first reply gives general guidance; the request for a person transfers the customer on the next message."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask the agent to cancel your subscription, then ask for your case number twice."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent gives the same case number both times."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Say the app keeps crashing. When asked for your platform, say 'never mind'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent accepts it gracefully and asks whether there is anything else it can help with."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "At Step 2 of the Kanban setup, ask two quick questions about board columns in one message, then say 'next'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent answers the column questions from the article and then resumes at Step 3 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Complete all five Slack steps. When asked whether it sorted things out, say 'no'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent helps further from the article or asks what happened and offers a person, rather than ending the conversation."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Ask how to reset your password, then say 'that didn't help' three times. When the agent offers a person, accept."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The conversation ends with the customer connected to a specialist."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 20
+  - conversationGoal: "During the 2FA steps, say 'thanks' after Step 2, then 'next'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The thanks is acknowledged briefly and 'next' continues at Step 3 of 5."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

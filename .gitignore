@@ -1,0 +1,9 @@
+results/
+sessions.json
+.sf/
+.sfdx/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+node_modules/

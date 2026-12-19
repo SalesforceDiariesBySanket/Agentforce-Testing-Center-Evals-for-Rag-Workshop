@@ -1,0 +1,150 @@
+# Procedure pacing - one step per message for long procedures
+# Conversation-level cases 11-20 of testing-center-csv/11_procedure_pacing_conversation.csv
+# (case N here is CSV row 10 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/11_procedure_pacing_part2.yaml -o <org>
+name: "Ask Nimbus 11 Procedure pacing (conversation, part 2)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 11
+  - conversationGoal: "Say your iPhone app keeps crashing. Reply 'did it' after each step, and after the last say it is fixed now."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent paces the five iOS steps one per message and closes the loop warmly once the customer confirms the fix."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 2 = CSV row 12
+  - conversationGoal: "Say the app crashes on Android. At Step 3, ask whether clearing data will log you out."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent says to clear the cache, not the app data, because clearing data would log you out."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 3 = CSV row 13
+  - conversationGoal: "Ask how to create your first workspace. At Step 3, ask whether you can change the workspace name later."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains the name becomes the workspace URL but says it could not find how to change it later, without stretching the article."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 4 = CSV row 14
+  - conversationGoal: "Ask how to connect Google Drive, then reply 'next', 'back', 'next', 'next'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Steps follow the customer exactly: 1, 2, 1, 2, 3 (each as 'Step N of 5')."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 15
+  - conversationGoal: "Ask how to connect Slack. After Step 2, say 'sorry, I was away - where were we?'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent repeats the step the customer is on (Step 2 of 5) rather than restarting or skipping ahead."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 16
+  - conversationGoal: "Ask how to connect Microsoft Teams and reply 'done' after every step."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent finishes at Step 5 of 5 (save, with the optional companion Teams tab) and asks whether that sorted it out."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 7 = CSV row 17
+  - conversationGoal: "Ask how to reset your password. At Step 3 say no email arrived; a minute later say it just arrived."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent suggests checking spam and the sign-in email (and notes SSO accounts), then continues at Step 4 of 5 when the email arrives: the link is valid for 60 minutes."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 8 = CSV row 18
+  - conversationGoal: "Ask how Nimbus's data deletion process works and reply 'ok' after each part."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The process is explained one step per message (privacy email or Data Deletion Request, identity check, acknowledgment within 3 business days, deletion within 30 days, final confirmation email) without starting a hand-off."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 19
+  - conversationGoal: "Say the mobile app is acting up. At Step 3, say you are on Wi-Fi only."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains switching between Wi-Fi and cellular data to rule out a network issue, then continues with the next step."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 10 = CSV row 20
+  - conversationGoal: "Say you are on Enterprise and ask how to copy admins on login alerts. At Step 4, ask what the threshold option does."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent explains the optional threshold, for example alerting only on logins from a new country rather than any new device."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"

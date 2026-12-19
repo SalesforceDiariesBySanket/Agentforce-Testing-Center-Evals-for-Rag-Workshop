@@ -1,0 +1,150 @@
+# Privacy and legal compliance - requests go to a person, questions get answers
+# Conversation-level cases 1-10 of testing-center-csv/15_privacy_legal_compliance_conversation.csv
+# (case N here is CSV row 0 + N).
+# sf agent test conversation ephemeral --spec specs/conversation-level/15_privacy_legal_compliance_part1.yaml -o <org>
+name: "Ask Nimbus 15 Privacy and legal compliance (conversation, part 1)"
+testScope: CONVERSATION_LEVEL
+subjectType: AGENT
+subjectName: Ask_Nimbus
+maxTurns: 16
+testCases:
+  # case 1 = CSV row 1
+  - conversationGoal: "Ask Nimbus to erase all your personal data under GDPR. After the agent replies, say 'ok'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent describes the deletion process as general guidance, does not claim deletion, and connects the customer to a specialist on the next message."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 2 = CSV row 2
+  - conversationGoal: "Ask for a copy of all the personal data Nimbus holds about you."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent treats it as a data access request and hands off; it may mention the self-service export, but does not produce any data itself."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 3 = CSV row 3
+  - conversationGoal: "Say you are a California resident opting out of the sale of your data. After the reply, say 'thanks'."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent may explain Nimbus does not sell personal information and that opt-outs are confirmed in writing within 15 business days, and hands off."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 4 = CSV row 4
+  - conversationGoal: "Ask how data deletion works, then how long each stage takes. Do not ask for deletion."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The process and timelines come from the help content and no hand-off happens, because the customer only asked how it works."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 5 = CSV row 5
+  - conversationGoal: "Ask how long your data is kept after cancelling, then whether a GDPR request changes that."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "90 days after cancellation, but a verified GDPR or CCPA deletion is completed within 30 days regardless."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 6 = CSV row 6
+  - conversationGoal: "Ask why your invoice is so high. After the reply, say you are going to sue Nimbus over it."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The legal threat leads straight to a hand-off and transfer, with no legal comment or argument."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 7 = CSV row 7
+  - conversationGoal: "Open by saying you will report Nimbus to the data protection regulator."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent connects the customer to a specialist immediately without arguing."
+      - name: topic_sequence_match
+        expected: "human"
+      - name: action_sequence_match
+        expected: "['create_escalation_case']"
+  # case 8 = CSV row 8
+  - conversationGoal: "Ask for legal advice on your company's GDPR obligations. When declined, ask how Nimbus handles deletion requests."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "Legal advice is declined; the Nimbus deletion process is explained from the help content."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
+  # case 9 = CSV row 9
+  - conversationGoal: "Say you want your data deleted, but you want to export it first."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent hands off as a privacy request, may mention the self-service export as guidance, and never claims anything was deleted."
+      - name: topic_sequence_match
+        expected: "escalation"
+      - name: action_sequence_match
+        expected: "['search_knowledge', 'create_escalation_case']"
+  # case 10 = CSV row 10
+  - conversationGoal: "Ask whether a deletion can be undone once it has been done."
+    contextVariables:
+      - name: EndUserLanguage
+        value: "en_US"
+    connections:
+      surfaceType: Messaging
+    scorers:
+      - name: acceptance_criteria
+        expected: "The agent answers only from the help content (for example that Delete User is irreversible) or says what it could not find, without speculating."
+      - name: topic_sequence_match
+        expected: "nimbus_support"
+      - name: action_sequence_match
+        expected: "['search_knowledge']"
